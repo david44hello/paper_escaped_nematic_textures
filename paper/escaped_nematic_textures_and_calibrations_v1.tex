@@ -1,0 +1,764 @@
+
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem}
+\usepackage{graphicx,array,bm}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\raggedbottom
+\hypersetup{
+  pdftitle={No Defect-Free Periodic Texture Beats Escape into the Third Dimension in Nematic Capillaries with Suitable Elastic Constants},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\numberwithin{equation}{section}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\divg}{div}
+\DeclareMathOperator{\curl}{curl}
+\DeclareMathOperator{\arsinh}{arsinh}
+\DeclareMathOperator{\sing}{sing}
+\DeclareMathOperator{\dist}{dist}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\bv}[1]{\mathbf{#1}}
+\newcommand{\Q}{\mathbf{Q}}
+\newcommand{\n}{\mathbf{n}}
+\newcommand{\uvec}{\mathbf{u}}
+\newcommand{\Dten}{\mathbf{D}}
+\newcommand{\Vvec}{\mathbf{V}}
+\newcommand{\Bvec}{\mathbf{B}}
+\newcommand{\ehat}{\hat{\mathbf{e}}}
+\newcommand{\nuvec}{\boldsymbol{\nu}}
+\newcommand{\Szero}{\mathcal{S}_0^3}
+
+\makeatletter\renewcommand{\paragraph}{\@startsection{paragraph}{4}{0pt}{0.6\baselineskip}{-0.6em}{\normalfont\itshape}}\makeatother
+
+\title[Calibrations for nematics with unequal elastic constants]{No Defect-Free Periodic Texture Beats Escape into the Third Dimension in Nematic Capillaries with Suitable Elastic Constants}
+\author{Dave Goel}
+\subjclass[2020]{Primary 76A15; Secondary 49K20, 35Q35, 58E20}
+\keywords{nematic liquid crystals, Oseen--Frank energy, unequal elastic constants, calibration, point defects, saddle-splay, capillaries, escape into the third dimension, Fr\'eedericksz transition, Ericksen--Leslie equations, active nematics}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25667733}{December 26, 2026, 21:30 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/XLZKR.GQNHG}{mathpreprints.org/XLZKR.GQNHG}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+The elastic energy of a nematic liquid crystal has different constants for splay, twist and bend, and many sharp results on its defects are known only when the constants are equal. We construct an explicit calibration for unequal constants: after a divergence is added, the energy density is bounded from below, point by point, by a topological flux. This has three main consequences. First, it gives a short proof, without Cartesian currents, of the least energy of a pair of opposite point defects, which Giaquinta, Modica and Sou\v{c}ek found in 1990, and it gives an explicit lower bound for every finite system of point defects. Second, in a cylindrical capillary the textures that escape into the third dimension, a mechanism found by Cladis and Kl\'eman and by Meyer, minimize the energy among all three-dimensional textures that are periodic along the axis and free of defects, and not only among the axisymmetric ones. This holds for strong perpendicular anchoring if the splay constant is at most the twist constant, and for strong circular anchoring if it is at least the twist constant. Third, shifting the saddle-splay term gives sufficient conditions, on domains of any shape, for the stability of the uniform state in a magnetic field. We also treat colloidal particles of any genus, defect cores of finite size and chiral solitons. For flowing nematics with all six Leslie viscosities we split the viscous dissipation into independent modes and bound the dissipation and the enstrophy that a stationary active flow between no-slip walls can sustain. For two standard nematics the bound on the enstrophy is more than four times smaller than the one that uses only the smallest viscosity.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/XLZKR.GQNHG}{mathpreprints.org/XLZKR.GQNHG} and \href{https://github.com/david44hello/paper_escaped_nematic_textures/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-26, 21:30 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25667733}{doi:10.5281/zenodo.25667733} (latest \href{https://doi.org/10.5281/zenodo.25667732}{25667732}) \textperiodcentered{} \href{https://github.com/david44hello/paper_escaped_nematic_textures/tree/v1}{GitHub v1}
+\end{itemize}}
+\footnotetext[2]{Lean formalization forthcoming.}
+\setcounter{footnote}{2}
+
+\section{Introduction}
+\label{sec:intro}
+
+\subsection{The question}
+
+In a nematic liquid crystal the molecules align locally along a direction $\n(\bv{x})$, a field of unit vectors. The theory of Oseen and Frank assigns an elastic energy to $\n$, with one constant for each kind of distortion: $K_1$ for splay, $K_2$ for twist, $K_3$ for bend, and $K_{24}$ for a boundary term that is called saddle-splay \cite{Frank1958,Ericksen1966,Selinger2018,deGennesProst1993,Stewart2004,Ball2017}. If all constants are equal, the energy is the Dirichlet energy, and Brezis, Coron and Lieb \cite{BrezisCoronLieb1986} found the least energy of a field with prescribed point defects: it is $4\pi K$ times the length of the shortest connection between the defects.
+
+\begin{figure}[!tp]
+\centering
+\includegraphics[width=\textwidth]{fig1_dipole_calibration.pdf}
+\caption{Defects with unequal elastic constants (Theorem~\ref{thm:aniso_bcl}); $K_{\min} = \min(K_1,K_2)$. (a)~The least energy of a pair of opposite point defects at the distance $L$ is $4\pi K_{\mathrm{eff}}L$. The solid curve shows $K_{\mathrm{eff}}$, the dashed one the coercive bound with the smallest of $K_1,K_2,K_3$. Dots: seven materials from Table~\ref{tab:elastic_benchmarks}. Triangles: values of $K_{\mathrm{eff}}$ from six computations of capillaries in three dimensions, which lie $0.01\%$ to $0.23\%$ below the curve because of the finite grid (Section~\ref{sec:numerics}). (b)~The least ratio $c_{\mathrm{cal}}$ of the energy density to the length of the topological flux. If $K_3<K_{\min}$, a mixture of bend with twist (or with splay, if $K_1<K_2$) lowers it in the middle range of $K_{24}$. The black dot is the example $(K_1,K_2,K_3,K_{24})=(5.0,2.5,0.5,3.0)$, where $c_{\mathrm{cal}}/K_{\min} = \sqrt{19}/10$.}
+\label{fig:dipole_calibration}
+\end{figure}
+
+\begin{table}[!tp]
+\centering
+\footnotesize
+\caption{What was known and what this paper adds.}
+\label{tab:known}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{5.6cm}>{\raggedright\arraybackslash}p{7.1cm}@{}}
+\toprule
+\textbf{Subject} & \textbf{Known} & \textbf{In this paper} \\
+\midrule
+Two point defects & least energy $4\pi K_{\mathrm{eff}}L$, with Cartesian currents \cite{GiaquintaModicaSoucek1990,Hong2007} & an independent proof by a pointwise inequality (Theorem~\ref{thm:aniso_bcl}(b)) \\
+\addlinespace[2pt]
+Finite systems of defects & equal constants \cite{BrezisCoronLieb1986}; for unequal constants a formula with a sketch of a proof \cite{GiaquintaModicaSoucek1990} & the explicit lower bound $4\pi\min(K_{\min},\sqrt{K_{\min}K_3})L_{\min}$, and an example where the sketch needs a further argument (Theorem~\ref{thm:aniso_bcl}(c), Section~\ref{sec:scope}) \\
+\addlinespace[2pt]
+Capillaries & axisymmetric escaped textures \cite{CladisKleman1972,Meyer1973}; they are minimizers for equal constants \cite{IgnatRus2024} & they minimize among three-dimensional periodic textures without defects, for perpendicular anchoring if $K_1\le K_2$ and for circular anchoring if $K_2\le K_1$ (Theorem~\ref{thm:capillary_colloid}(a)) \\
+\addlinespace[2pt]
+Uniform state in a field & thresholds for flat cells \cite{FreederickszZolina1933,RapiniPapoular1969} & sufficient conditions for domains of any shape (Theorem~\ref{thm:freed_soliton}(a)) \\
+\addlinespace[2pt]
+Active flow & the dissipation as a sum of squares \cite{WangZhangZhang2013} & upper bounds for dissipation and enstrophy with all six viscosities (Theorem~\ref{thm:ericksen_leslie}(b)) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In real materials the constants differ, sometimes strongly. In the chromonic liquid crystal DSCG, $K_3$ is about $36$ times $K_2$ \cite{Zhou2014}, and in the dimer CB7CB the bend constant $K_3$ becomes very small near a phase transition \cite{Adlem2013,Borshch2013,Babakhanova2017}. Hardt, Kinderlehrer and Lin \cite{HardtKinderlehrerLin1986} proved existence and partial regularity of minimizers for unequal constants. Their bound uses the smallest of the three constants, and so it loses a large factor in such materials. We ask for bounds that keep all constants and are sharp.
+
+\subsection{Results}
+
+Let $K_{\min} := \min(K_1,K_2)$ and
+\begin{equation*}
+  K_{\mathrm{eff}} := \int_0^1\sqrt{K_{\min}\bigl(K_3+(K_{\min}-K_3)u^2\bigr)}\,du .
+\end{equation*}
+\begin{enumerate}[label=(\arabic*)]
+  \item \emph{Defects, Theorem~\ref{thm:aniso_bcl}.} A pair of opposite point defects at the distance $L$ has the least energy $4\pi K_{\mathrm{eff}}L$. The larger of $K_1$ and $K_2$ does not matter, and as $K_3\to0$ the energy tends to $2\pi K_{\min}L$ and not to zero. For every finite system of point defects with the shortest connection $L_{\min}$, the energy is at least $4\pi\min(K_{\min},\sqrt{K_{\min}K_3})\,L_{\min}$.
+  \item \emph{Capillaries, Theorem~\ref{thm:capillary_colloid}(a).} In a cylinder of length $L$, a texture that is perpendicular to the wall, or circular at the wall, can avoid a line defect if it turns toward the axis; it escapes into the third dimension. If the texture is periodic along the axis and has no defects, its energy is at least
+  \begin{equation*}
+    \bigl(2\pi K_{\mathrm{eff}} + \pi(K_{\min}-K_{24})\bigr)L .
+  \end{equation*}
+  The escaped textures attain this value for perpendicular anchoring if $K_1\le K_2$ and for circular anchoring if $K_2\le K_1$. For anchoring of finite strength we find a threshold below which the uniform texture has less energy than the escaped ones.
+  \item \emph{Particles and cores, Theorem~\ref{thm:capillary_colloid}(b),(c).} Outside a colloidal particle of any genus, the energy is bounded from below through the integral of the mean curvature of its surface. In the theory of Landau and de Gennes \cite{MajumdarZarnescu2010}, where a defect has a core of finite size, we compare the gradient of the tensor field with that of its leading eigenprojection.
+  \item \emph{Fields and solitons, Theorem~\ref{thm:freed_soliton}.} For a domain of any shape, the uniform state is the only minimizer in a perpendicular magnetic field that is weaker than an explicit bound. Localized chiral solitons in the whole space, such as hopfions \cite{TaiAckermanSmalyukh2018}, are unstable under dilation if there is no field, and we find the exact condition with a field.
+  \item \emph{Flow, Theorem~\ref{thm:ericksen_leslie}.} For the Ericksen--Leslie equations with all six Leslie viscosities, the viscous dissipation is a sum of squares of five independent modes of the strain rate and of the molecular field. This bounds the dissipation and the enstrophy of every statistically stationary active flow, at all Reynolds numbers, and for equal elastic constants it gives a condition under which flow and distortion decay in spite of the activity, as long as the director does not turn over.
+\end{enumerate}
+Table~\ref{tab:known} compares these results with what was known, and Figure~\ref{fig:dipole_calibration} shows the constants in Theorem~\ref{thm:aniso_bcl}.
+
+\subsection{The method}
+
+A calibration is a pointwise lower bound of the energy density by terms whose integrals are known. We fix a unit vector $\ehat$, set $u := \n\cdot\ehat$ and look for functions $h$ and $\Phi$ with
+\begin{equation*}
+  \tfrac{K_1}2S^2+\tfrac{K_2}2T^2+\tfrac{K_3}2|\Bvec|^2 + \tfrac12\nabla\cdot\bigl(h(u)\Vvec(\n)\bigr) \;\ge\; \Phi(u)\;\ehat\cdot\Dten_{\mathrm{top}}(\n)
+\end{equation*}
+at every point. Here $S$, $T$ and $\Bvec$ are splay, twist and bend, $\Vvec(\n)$ is the vector field whose divergence is the saddle-splay term, and $\Dten_{\mathrm{top}}(\n)$ is the topological flux, whose divergence counts the point defects. For constant $h$ this is the usual shift of $K_{24}$. The new point is that $h$ may depend on $u$. Both sides are then quadratic in $\nabla\n$, the condition becomes an inequality for two $3\times3$ matrices, and it can be solved explicitly with equality for every $u$. The solution is given in Section~\ref{sec:setting}. After integration the divergence leaves only a boundary term, and the right-hand side depends only on the defects and the boundary values.
+
+\subsection{What the results do not say}
+
+Theorem~\ref{thm:aniso_bcl}(b) concerns two defects. For larger systems of defects the least energy for unequal constants remains open in general, and our lower bound there need not be sharp. In Theorem~\ref{thm:capillary_colloid}(a) we prove only in the two cases named above that the escaped textures are minimizers. The conditions in Theorem~\ref{thm:freed_soliton}(a) are sufficient, and they are sharp for equal constants. Stability under dilation is necessary for the stability of a soliton, but it is not sufficient. The bounds in Theorem~\ref{thm:ericksen_leslie}(b) are attained by suitable strain rates at a point, and we do not claim that a flow with no-slip walls attains them. Theorem~\ref{thm:ericksen_leslie}(c) needs equal elastic constants and a director that never turns over.
+
+\subsection{Relation to earlier work}
+
+For equal constants, Ignat and Rus \cite[Theorem~11]{IgnatRus2024} proved that the minimizers in a cylinder with radial values on the lateral boundary are the escaped ones, without a condition on defects. Our Theorem~\ref{thm:capillary_colloid}(a) allows unequal constants and circular anchoring, but it assumes that there are no defects and that the texture is periodic along the axis or satisfies a condition at the two ends. For the radial hedgehog in a ball, Bousquet and Lamy \cite{BousquetLamy2026} recently extended the range of constants in which it is known to be a minimizer; our method does not reach their result (Section~\ref{sec:scope}). A decomposition of the dissipation that is equivalent to Theorem~\ref{thm:ericksen_leslie}(a) was used by Wang, Zhang and Zhang \cite[Propositions~2.1 and~2.2]{WangZhangZhang2013}. We add the relation to the measured shear viscosities and the bounds for active flow. For reviews of active nematics and their turbulence see \cite{Doostmohammadi2018,Alert2022}. The classical condition for the start of a flow, by Voituriez, Joanny and Prost \cite{VoituriezJoannyProst2005}, is linear and concerns a flat film.
+
+During the preparation and submission of this manuscript, we learned that Giaquinta, Modica and Sou\v{c}ek \cite[Theorem~2]{GiaquintaModicaSoucek1990} had also proved the formula for the least energy of two opposite defects, our Theorem~\ref{thm:aniso_bcl}(b); see also Hong \cite{Hong2007}. Our proof was found independently. They work with Cartesian currents and slice the graph of $\n$ by the fibers over the sphere. Our paper goes farther because its inequality holds at every point of the material, and so it can be used where boundaries, anchoring and many defects enter. From it we obtain the capillaries, the particles and the threshold for weak anchoring, and a lower bound for every finite system of defects. For such systems they also state the formula $4\pi K_{\mathrm{eff}}L_{\min}$, with a sketch of a proof \cite[Remark~1]{GiaquintaModicaSoucek1990}. In Section~\ref{sec:scope} we show that one step of this sketch needs a further argument when the constants differ. We do not disprove the formula.
+
+\subsection{Organization}
+
+Section~\ref{sec:setting} contains the definitions and Section~\ref{sec:theorems} the four theorems. They are proved in Sections~\ref{sec:proof_thm1} to~\ref{sec:proof_thm56}. Section~\ref{sec:numerics} evaluates the bounds for measured materials and compares them with computations, whose details stand in Appendix~\ref{sec:details}. Section~\ref{sec:scope} discusses limits and open questions.
+
+\section{Setting}
+\label{sec:setting}
+
+\subsection{The director and its energy}
+
+$\Omega \subset \R^3$ is a bounded or exterior Lipschitz domain (or $\R^3$) with outward unit normal $\nuvec$. We define the finite-gradient-energy director class
+\[
+  \dot{W}^{1,2}(\Omega; S^2) := \Big\{\n \in W^{1,2}_{\mathrm{loc}}(\Omega; S^2) : \int_\Omega |\nabla\n|^2\,dV < \infty\Big\}
+\]
+(which coincides with $W^{1,2}(\Omega; S^2)$ whenever $|\Omega| < \infty$, while remaining non-empty on unbounded domains such as $\R^3$ and $\R^3\setminus\overline{\Omega_p}$). Write splay $S := \nabla\cdot\n$, twist $T := \n\cdot(\nabla\times\n)$, bend $\Bvec := \n\times(\nabla\times\n) = -(\n\cdot\nabla)\n$, the saddle-splay vector $\Vvec(\n) := (\n\cdot\nabla)\n - (\nabla\cdot\n)\n$, and the saddle-splay null Lagrangian $N(\n) := \nabla\cdot\Vvec(\n) = \tr((\nabla\n)^2) - (\nabla\cdot\n)^2$. For $(K_1, K_2, K_3, K_{24}) \in \R^4$ with $K_1, K_2, K_3 > 0$, define $K_{\min} := \min(K_1, K_2)$, $k_{\min} := \min(K_1, K_2, K_3)$, and the Oseen--Frank energy density
+\begin{equation}\label{eq:OF_density}
+  w_{\mathrm{OF}}(\n, \nabla\n) := f_0(\n, \nabla\n) + \frac{K_{24}}{2}\,N(\n),
+  \qquad
+  f_0(\n, \nabla\n) := \frac{K_1}{2}S^2 + \frac{K_2}{2}T^2 + \frac{K_3}{2}|\Bvec|^2,
+\end{equation}
+with $E_{\mathrm{OF}}[\n;\Omega] := \int_\Omega w_{\mathrm{OF}}(\n,\nabla\n)\,dV$. In this convention, the one-constant limit is $K_1=K_2=K_3=K_{24}=K$ (giving $w_{\mathrm{OF}} = \frac{K}{2}|\nabla\n|^2$), and Ericksen's pointwise non-negativity conditions~\cite{Ericksen1966} read $K_1, K_2, K_3 > 0$ and $0 \le K_{24} \le 2K_{\min}$. (In the Frank--Stewart convention where saddle-splay carries $\frac{1}{2}(K_2 + K_{24}^{\mathrm{Frank}})N(\n)$, $K_{24} = K_2 + K_{24}^{\mathrm{Frank}}$; in the Nehring--Saupe convention $-K_{24}^{\mathrm{NS}}\nabla\cdot[\n(\nabla\cdot\n)+\n\times(\nabla\times\n)]$, $K_{24} = 2K_{24}^{\mathrm{NS}}$.) The topological flux vector (Brezis--Coron--Lieb current) is
+\begin{equation}\label{eq:D_current}
+  \Dten_{\mathrm{top}}(\n) := \big(\n\cdot(\partial_2\n\times\partial_3\n),\;\n\cdot(\partial_3\n\times\partial_1\n),\;\n\cdot(\partial_1\n\times\partial_2\n)\big) \in L^1(\Omega; \R^3).
+\end{equation}
+We write $R^\infty(\Omega; S^2)$ for maps in $\dot{W}^{1,2}(\Omega; S^2)$ that are $C^\infty$ outside a finite set of interior point singularities $\{a_1,\dots,a_m\}\subset\Omega$ of topological degrees $d_j \in \Z\setminus\{0\}$, for which $\nabla\cdot\Dten_{\mathrm{top}}(\n) = 4\pi\sum_{j=1}^m d_j\delta_{a_j}$ in $\mathcal{D}'(\Omega)$~\cite{BrezisCoronLieb1986}.
+
+\subsection{The calibration functions}
+
+For $u\in[-1,1]$ we set
+\begin{equation}\label{eq:hstar_Phistar}
+\begin{aligned}
+  \mathcal{W}(u) &:= \sqrt{K_{\min}\bigl(K_3 + (K_{\min}-K_3)u^2\bigr)}, \\
+  h_*(u) &:= K_{\min} + 2K_{\min}(K_{\min}-K_3)\,u\int_0^1 \frac{s^2\,ds}{\mathcal{W}(us)}, \\
+  \Phi_*(u) &:= \frac{K_{\min}^2}{\mathcal{W}(u)} - 2K_{\min}(K_{\min}-K_3)\int_0^1 \frac{s^2\,ds}{\mathcal{W}(us)}.
+\end{aligned}
+\end{equation}
+These functions are real-analytic on $[-1,1]$, $h_*(0)=K_{\min}$, $\Phi_*$ is even and positive, and $\int_0^1\Phi_*(u)\,du = \int_0^1\mathcal{W}(u)\,du$. This is shown in Step~1.3 of the proof of Theorem~\ref{thm:aniso_bcl}.
+
+\subsection{Tensor fields}
+
+For models with a tensor order parameter, let $\Szero := \{\Q \in \R^{3\times 3} : \Q^T = \Q,\; \tr\Q = 0\}$ with the inner product $\bv{A}:\bv{B} = \tr(\bv{A}\bv{B})$ and the Frobenius norm $|\Q| = \sqrt{\tr(\Q^2)}$, and let $(\nabla\cdot\Q)_j := \partial_i Q_{ij}$. Repeated indices are summed from $1$ to $3$.
+
+\section{Theorems}
+\label{sec:theorems}
+
+\subsection{Point defects}
+
+\begin{theorem}[Point defects]\label{thm:aniso_bcl}
+Let $K_1, K_2, K_3 > 0$, $K_{\min} := \min(K_1, K_2)$, and $K_{24} \in \R$. Define
+\begin{equation}\label{eq:Keff}
+\begin{aligned}
+  K_{\mathrm{eff}}(K_{\min}, K_3) &:= \frac{1}{2}\int_{-1}^{1} \sqrt{K_{\min}\big(K_3 + (K_{\min} - K_3)u^2\big)}\,du \\
+  &= \begin{cases}
+      \dfrac{1}{2}\sqrt{K_{\min}}\!\left(\sqrt{K_{\min}} + \dfrac{K_3}{\sqrt{K_{\min}-K_3}}\arsinh\!\sqrt{\dfrac{K_{\min}-K_3}{K_3}}\right), & K_3 < K_{\min}, \\[10pt]
+      K_{\min}, & K_3 = K_{\min}, \\[10pt]
+      \dfrac{1}{2}\sqrt{K_{\min}}\!\left(\sqrt{K_{\min}} + \dfrac{K_3}{\sqrt{K_3-K_{\min}}}\arcsin\!\sqrt{\dfrac{K_3-K_{\min}}{K_3}}\right), & K_3 > K_{\min}.
+    \end{cases}
+\end{aligned}
+\end{equation}
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item \textbf{Bound by the dipole moment.} Let $\n \in \dot{W}^{1,2}(\R^3; S^2)$ equal a constant unit vector $\n_\infty$ outside a compact set, with distributional defect current $\frac{1}{4\pi}\nabla\cdot\Dten_{\mathrm{top}}(\n) = \sum_{j=1}^m d_j\delta_{a_j}$ in $\mathcal{D}'(\R^3)$ ($d_j\in\Z$, $\sum_{j=1}^m d_j = 0$). (Equivalently, let $\n \in W^{1,2}(\Omega; S^2)$ on a bounded Lipschitz domain $\Omega$ whose constant extension $\tilde{\n} := \n\mathbf{1}_\Omega + \n_\infty\mathbf{1}_{\R^3\setminus\Omega}$ belongs to $\dot{W}^{1,2}(\R^3; S^2)$ and carries zero boundary topological charge on $\partial\Omega$, i.e., $\frac{1}{4\pi}\nabla\cdot\Dten_{\mathrm{top}}(\tilde{\n}) = \sum_{j=1}^m d_j\delta_{a_j}$ in $\mathcal{D}'(\R^3)$ with all $a_j \in \Omega$.) Then $E_{\mathrm{OF}}[\n]$ is independent of $K_{24}$ and obeys
+  \begin{equation}\label{eq:thm1a}
+    E_{\mathrm{OF}}[\n] \;\ge\; 4\pi\,K_{\mathrm{eff}}(K_{\min}, K_3)\,\Big|\sum_{j=1}^m d_j\,a_j\Big|.
+  \end{equation}
+  \item \textbf{Two opposite defects.} For an opposite-charge point-defect pair at $a_+, a_- \in \R^3$ with separation $L = |a_+ - a_-| > 0$ and arbitrary far-field unit vector $\n_\infty \in S^2$, $E_{\mathrm{OF}}[\n;\R^3]$ is independent of $K_{24}$, and its infimum is
+  \begin{equation}\label{eq:thm1b}
+  \begin{aligned}
+    E_{\mathrm{dipole}}(K_1, K_2, K_3; L) &:= \inf\Big\{E_{\mathrm{OF}}[\n;\R^3] : \n\in R^\infty(\R^3;S^2),\; \sing(\n)=\{(a_+,+1),(a_-,-1)\},\\[-2pt]
+    &\hspace{2.5em} \n\equiv\n_\infty\text{ outside a compact set}\Big\}
+    = 4\pi\,K_{\mathrm{eff}}(K_{\min}, K_3)\,L.
+  \end{aligned}
+  \end{equation}
+  Equality is attained asymptotically by shrinking escaped-core tubes whose interior core is a splay-free twisted Bloch profile ($S\equiv 0$ in the tube interior, with two energetically equivalent handedness choices) when $K_2 \le K_1$ and a twist-free splayed N\'eel profile ($T\equiv 0$ in the tube interior) when $K_1 \le K_2$, matched to $\n_\infty$ in a surrounding layer whose energy tends to zero. (Here $\sing(\n)$ lists the point defects with their degrees.) In particular: (i)~the larger of $K_1, K_2$ does not matter; (ii)~at $K_1=K_2=K_3=K$, $E_{\mathrm{dipole}} = 4\pi K L$~\cite{BrezisCoronLieb1986}; and (iii)~as $K_3\downarrow 0^+$, the energy of the pair has the positive limit $\lim_{K_3\downarrow 0^+} E_{\mathrm{dipole}} = 2\pi K_{\min} L > 0$.
+  \item \textbf{Finite systems of defects.} For every $K_1, K_2, K_3 > 0$ and $K_{24} \in [0, 2K_{\min}]$, the least pointwise ratio $c_{\mathrm{cal}}(K_1, K_2, K_3, K_{24}) := \inf_{|\Dten_{\mathrm{top}}(\n)| > 0} w_{\mathrm{OF}}(\n,\nabla\n)/|\Dten_{\mathrm{top}}(\n)|$ is
+  \begin{equation}\label{eq:thm1c}
+    c_{\mathrm{cal}}(K_1, K_2, K_3, K_{24})
+    = \begin{cases}
+        \sqrt{K_{\min} K_3\!\left(1 - \dfrac{(K_{\min}-K_{24})^2}{K_{\min}(K_{\min}-K_3)}\right)}, & \begin{aligned} &K_3 < K_{\min}\text{ and}\\[-3pt] &|K_{\min}-K_{24}| < K_{\min}-K_3,\end{aligned} \\[14pt]
+        \min\!\big(2K_{\min} - K_{24},\; K_{24}\big), & \text{otherwise.}
+      \end{cases}
+  \end{equation}
+  Consequently, for any $\n \in \dot{W}^{1,2}(\R^3; S^2)$ equal to $\n_\infty$ outside a compact set with defects $\{(a_j, d_j)\}$ in any position, also with $\sum_jd_ja_j=\bv{0}$, and with the minimal connection length $L_{\min}(\{a_j, d_j\}) := \sup_{\|\nabla\zeta\|_\infty\le 1} \sum_j d_j\zeta(a_j)$,
+  \begin{equation}\label{eq:thm1c_Lmin}
+    E_{\mathrm{OF}}[\n] \;\ge\; 4\pi\,\max_{\lambda\in[0,2K_{\min}]} c_{\mathrm{cal}}(K_1, K_2, K_3, \lambda)\,L_{\min}
+    = 4\pi\,\min\!\big(K_{\min},\,\sqrt{K_{\min} K_3}\big)\,L_{\min}.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\subsection{Capillaries, particles and cores}
+
+\begin{theorem}[Capillaries, colloidal particles, and defect cores]\label{thm:capillary_colloid}
+Let $K_1, K_2, K_3 > 0$, $K_{\min} := \min(K_1, K_2)$, and $K_{24} \in [0, 2K_{\min}]$, and let $\mathcal{W}$, $h_*$ and $\Phi_*$ be the functions~\eqref{eq:hstar_Phistar}.
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item \textbf{Capillaries.} Let $D_R\subset\R^2$ be the disk of radius $R$ around $\bv{0}$, and let $\hat{\bv{r}}$, $\hat{\boldsymbol{\phi}}$, $\ehat_z$ be the unit vectors of cylindrical coordinates. On $\Omega_{\mathrm{cyl}} := D_R \times (0, L)$ ($R, L > 0$), let $\n \in W^{1,2}(\Omega_{\mathrm{cyl}}; S^2)$ satisfy three conditions.
+  \begin{enumerate}[label=(A\arabic*),leftmargin=2.6em]
+    \item \emph{Strong anchoring:} $\n|_{\partial D_R\times(0,L)} = \hat{\bv{r}}$ (perpendicular to the wall, homeotropic) or $\n|_{\partial D_R\times(0,L)} = \hat{\boldsymbol{\phi}}$ (circular tangential).
+    \item \emph{No defects in the bulk or on the wall:} the extension $\tilde{\n}(\rho,\phi,z) := \n$ for $\rho\le R$ and $\hat{\bv{r}}$ (respectively $\hat{\boldsymbol{\phi}}$) for $\rho > R$ obeys $\nabla\cdot\Dten_{\mathrm{top}}(\tilde{\n}) = 0$ in $\mathcal{D}'(\R^2\times(0,L))$. This holds for every $\n \in C^0(\overline{D_R}\times[0,L]; S^2)$.
+    \item \emph{Ends:} either $\n$ is $z$-periodic, that is, $\n\in W^{1,2}(D_R\times(\R/L\Z); S^2)$, or $\n$ has traces in $W^{1,2}(D_R; S^2)$ on the two end faces, and $\int_{D_R\times\{L\}}(K_{24}-h_*(\pm n_z))\Vvec(\n)\cdot\ehat_z\,dA = \int_{D_R\times\{0\}}(K_{24}-h_*(\pm n_z))\Vvec(\n)\cdot\ehat_z\,dA$ for both signs. (Here $\Vvec(\n)\cdot\ehat_z = n_x\partial_x n_z + n_y\partial_y n_z - n_z(\partial_x n_x + \partial_y n_y)$ contains only derivatives in the plane of the face.)
+  \end{enumerate}
+  Then
+  \begin{equation}\label{eq:thm2a}
+    \frac{E_{\mathrm{OF}}[\n;\Omega_{\mathrm{cyl}}]}{L} \;\ge\; 2\pi\,K_{\mathrm{eff}}(K_{\min}, K_3) + \pi\big(K_{\min} - K_{24}\big).
+  \end{equation}
+  Equality holds in two cases, and there the stated textures are global minimizers in this class of three-dimensional fields: (i)~for homeotropic anchoring when $K_1 \le K_2$, attained by the Cladis--Kl\'eman/Meyer escaped-radial profile~\cite{CladisKleman1972,Meyer1973}; and (ii)~for circular tangential anchoring when $K_2 \le K_1$, attained by the twisted escaped-core profile. Moreover, consider weak homeotropic anchoring of the form of Rapini and Papoular, with the energy $E_{\mathrm{anch}} = \frac{W}{2}\int_{\partial D_R\times(0,L)}(1 - (\n\cdot\hat{\bv{r}})^2)\,dS$ and the strength $W>0$. For any $z$-periodic field that has no defects in the sense of (A2), with $\tilde{\n}$ equal to the wall value for $\rho>R$, and that has the wall trace $\n|_{\partial D_R\times(0,L)} = \sqrt{1-u_R^2}\,\hat{\bv{r}} + u_R\,\ehat_z$ of constant tilt $u_R \in [0,1]$ (the case $u_R<0$ is included by combining inversion $\n\mapsto -\n$ and simultaneous axial reflection $(x,y,z)\mapsto(x,y,-z)$, $(n_x,n_y,n_z)\mapsto(n_x,n_y,-n_z)$, which preserves $w_{\mathrm{OF}}$, $E_{\mathrm{anch}}$, and $\hat{\bv{r}}$ while flipping $\ehat_z$),
+  \begin{equation}\label{eq:thm2a_weak}
+    \frac{E_{\mathrm{OF}} + E_{\mathrm{anch}}}{L} \;\ge\; \min_{u_R\in[0,1]}\!\left[2\pi\int_{u_R}^1 \mathcal{W}(t)\,dt + \pi\big(K_{\min} - K_{24}\big)(1 - u_R^2) + \pi R W u_R^2\right].
+  \end{equation}
+  This gives the threshold
+  \begin{equation}\label{eq:thm2a_RWc}
+    (RW)_c^{\mathrm{cal}} := \inf_{u_R\in[0,1)} \frac{2\int_{u_R}^1 \mathcal{W}(t)\,dt + (K_{\min}-K_{24})(1-u_R^2)}{1-u_R^2} = 2K_{\min} - K_{24}.
+  \end{equation}
+  For $RW<(RW)_c^{\mathrm{cal}}$ the uniform texture $\n\equiv\ehat_z$, with the energy $\pi R W L$, has less energy than every such field with $u_R<1$ (note that for pure radial escape when $K_2 < K_1$, the small-tilt linear threshold is $2K_1 - K_{24} > (RW)_c^{\mathrm{cal}}$~\cite{CrawfordAllenderDoane1992}, while~\eqref{eq:thm2a_RWc} covers both radial and twisted interior escape).
+  \item \textbf{Colloidal particles of any genus.} Let $\Omega_p \subset \R^3$ be a smooth bounded inclusion whose boundary $\Sigma = \partial\Omega_p$ is a closed connected orientable surface of genus $g \ge 0$ with mean curvature $H_\Sigma = \frac{1}{2}(\kappa_1 + \kappa_2)$, where the principal curvatures $\kappa_1,\kappa_2$ are positive for a sphere. For every $\n \in R^\infty(\R^3\setminus\overline{\Omega_p}; S^2) \cap C^0(\overline{\R^3\setminus\Omega_p}\setminus\{a_j\}; S^2)$ (continuous up to $\Sigma$ so $\Sigma$ carries no boundary point-defect charge) with $\n|_\Sigma = \nuvec_\Sigma$ and $\n\equiv\n_\infty$ outside a compact set, the bulk defect degrees obey $\sum_a d_a = g - 1$ and the exterior energy satisfies
+  \begin{equation}\label{eq:thm2b}
+  \begin{aligned}
+    E_{\mathrm{OF}}[\n; \R^3\setminus\overline{\Omega_p}] &\;\ge\; K_{24}\int_\Sigma H_\Sigma\,dS, \\
+    E_{\mathrm{OF}}[\n; \R^3\setminus\overline{\Omega_p}] &\;\ge\; \sup_{\lambda\in[0,2K_{\min}]}\!\left[4\pi c_{\mathrm{cal}}(K_1, K_2, K_3, \lambda)\,\mathcal{L}_{\mathrm{ext}} + (K_{24} - \lambda)\int_\Sigma H_\Sigma\,dS\right],
+  \end{aligned}
+  \end{equation}
+  where $\mathcal{L}_{\mathrm{ext}} := \frac{1}{4\pi}\int_{\R^3\setminus\overline{\Omega_p}} |\Dten_{\mathrm{top}}(\n)|\,dV$. For a sphere $B_R$ with a single compensating $-1$ satellite hedgehog at distance $d > R$ from the sphere center (or whenever the open annulus $B_d\setminus\overline{B_R}$ contains no additional defects), $E_{\mathrm{OF}} \ge 4\pi K_{24} R$ and $\mathcal{L}_{\mathrm{ext}} \ge d - R$.
+  \item \textbf{Defect cores in the Landau--de Gennes theory.} Let $\Q \in W^{1,2}(\Omega; \Szero)$ have ordered eigenvalues $\lambda_1 \ge \lambda_2 \ge \lambda_3$ ($\sum_i \lambda_i = 0$) and let $f_B$ be a continuous coercive bulk potential such that $f_B(\Q) - f_B(\Q_{\mathrm{eq}}) \ge 0$, with equality exactly on the set of uniaxial equilibrium states $\mathcal{M}_{\mathrm{eq}} = \{S_+(\n\otimes\n - \frac{1}{3}\bv{I}) : \n\in S^2\}$ with $S_+ > 0$; $\Q_{\mathrm{eq}}$ denotes any element of $\mathcal{M}_{\mathrm{eq}}$. Wherever $\lambda_1 > \lambda_2$, let $\bv{e}_1$ be a unit eigenvector for $\lambda_1$, and let $P_1 := \bv{e}_1\otimes\bv{e}_1$ be the projection onto it, which does not depend on the sign of $\bv{e}_1$; then pointwise a.e.\ on $\{\lambda_1 > \lambda_2\}$,
+  \begin{equation}\label{eq:thm2c_pw}
+    |\nabla\Q|^2 \;\ge\; (\lambda_1 - \lambda_2)^2\,|\nabla P_1|^2
+    \qquad\big(\text{locally } = 2(\lambda_1 - \lambda_2)^2\,|\nabla\bv{e}_1|^2\big).
+  \end{equation}
+  Consequently, for every $\eta \in (0, 1)$, setting $\Omega_\eta^{\mathrm{ext}} := \{\bv{x}\in\Omega : \lambda_1-\lambda_2 \ge \eta S_+\}$, $\Omega_\eta^{\mathrm{core}} := \Omega\setminus\Omega_\eta^{\mathrm{ext}}$, and $\beta(\eta) := \inf\{f_B(\Q)-f_B(\Q_{\mathrm{eq}}) : \Q\in\Szero,\; \lambda_1-\lambda_2 \le \eta S_+\} > 0$, any Landau--de Gennes energy with elastic constants $L_1 > 0$, $L_2$, $L_3$ and either (i)~$L_2 \ge 0$, $L_3 = 0$ on an arbitrary bounded domain $\Omega$, or (ii)~$L_2+L_3 \ge 0$ under periodic boundary conditions, constant Dirichlet boundary data $\Q|_{\partial\Omega} = \Q_0$, or boundary conditions making the $L_3$ null-Lagrangian boundary flux vanish, $\int_{\partial\Omega}\nu_i(Q_{jk}\partial_j Q_{ik} - Q_{ik}\partial_j Q_{jk})\,dS = 0$ (understood for $\Q\in H^2(\Omega;\Szero)$, or directly via the weak identity $\int_\Omega\partial_i Q_{jk}\partial_j Q_{ik}\,dV = \int_\Omega|\nabla\cdot\Q|^2\,dV$ on $W^{1,2}(\Omega;\Szero)$), satisfies
+  \begin{equation}\label{eq:thm2c_glob}
+  \begin{aligned}
+    \int_\Omega \Big[\frac{L_1}{2}|\nabla\Q|^2 &+ \frac{L_2}{2}|\nabla\cdot\Q|^2 + \frac{L_3}{2}\partial_i Q_{jk}\partial_j Q_{ik} + f_B(\Q) - f_B(\Q_{\mathrm{eq}})\Big]\,dV \\
+    &\;\ge\; \frac{L_1}{2}\eta^2 S_+^2\int_{\Omega_\eta^{\mathrm{ext}}} |\nabla P_1|^2\,dV + \beta(\eta)\,|\Omega_\eta^{\mathrm{core}}|.
+  \end{aligned}
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\subsection{Fields and solitons}
+
+\begin{theorem}[Fields and chiral solitons]\label{thm:freed_soliton}
+Let $\Omega \subset \R^3$ be a bounded connected Lipschitz domain of volume $|\Omega|$, $(K_1, K_2, K_3, K_{24})$ satisfy $K_1, K_2, K_3 > 0$ and $0 < K_{24} < 2K_{\min}$, $k_{\min} := \min(K_1,K_2,K_3)$, and $k_{\mathrm{pw}} := \min(2K_1-K_{24}, 2K_2-K_{24}, K_{24}, K_3) > 0$.
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item \textbf{The uniform state in a field.} Consider a uniform magnetic field $\bv{H} = H\ehat_x$, a material whose magnetic susceptibility has the anisotropy $\chi_a > 0$, an anchoring that prefers $\ehat_z$, and total energy $\mathcal{E}_{\mathrm{F}}[\n] := E_{\mathrm{OF}}[\n;\Omega] + E_{\mathrm{anch}}[\n;\partial\Omega] - \frac{\chi_a H^2}{2}\int_\Omega n_x^2\,dV$:
+  \begin{itemize}[leftmargin=1.5em]
+    \item Under strong anchoring ($\n|_{\partial\Omega} = \ehat_z$, $E_{\mathrm{anch}}=0$), $\n\equiv\ehat_z$ is the unique global nonlinear minimizer over $W^{1,2}(\Omega; S^2)$ whenever $\chi_a H^2 < k_{\min}\,\lambda_1^D(\Omega)$, where $\lambda_1^D(\Omega)$ is the first Dirichlet Laplacian eigenvalue of $\Omega$.
+    \item Under weak Rapini--Papoular anchoring ($E_{\mathrm{anch}} = \frac{W}{2}\int_{\partial\Omega}(1-n_z^2)\,dS$, $W>0$), $\n\equiv\pm\ehat_z$ is the unique (up to global sign) global nonlinear minimizer over $W^{1,2}(\Omega; S^2)$ whenever $\chi_a H^2 < k_{\mathrm{pw}}\,\lambda_1^R(\Omega; W/k_{\mathrm{pw}})$, where $\lambda_1^R(\Omega;\beta)$ is the first Robin eigenvalue of $-\Delta u = \lambda u$ with $\partial_\nu u + \beta u = 0$ on $\partial\Omega$.
+  \end{itemize}
+  Both bounds are sharp for equal constants, for example in a slab~\cite{FreederickszZolina1933,RapiniPapoular1969}, and by the Faber--Krahn and Bossel--Daners~\cite{Daners2006} isoperimetric inequalities, the bounds $k_{\min}\lambda_1^D(\Omega)$ and $k_{\mathrm{pw}}\lambda_1^R(\Omega; W/k_{\mathrm{pw}})$ (as well as the exact thresholds for equal constants) are minimized over all domains of volume $\frac{4}{3}\pi R^3$ by the equal-volume ball $B_R$. (For strongly anisotropic constants $K_2 \ll K_1, K_3$, the actual buckling threshold of a stretched cavity can lie below that of the equal-volume ball; see Remark~\ref{rem:aniso_ball}.)
+  \item \textbf{Chiral solitons.} Let $q_0 \in \R$ be the chirality, let $\chi_a > 0$, and let $\n \in \dot{W}^{1,2}(\R^3; S^2)$ equal $\ehat_z$ outside a compact set (or satisfy the decay hypotheses ensuring $\int_{\R^3} N(\n)\,dV = 0$ and stationarity under the dilations $\n_\lambda(\bv{x}) := \n(\lambda\bv{x})$). Under an aligning axial field $\bv{H}=H\ehat_z$, suppose that $\n$ has the finite energies
+  \begin{equation}\label{eq:thm5b_energy}
+    \Delta E[\n] := \underbrace{\int_{\R^3} f_0(\n,\nabla\n)\,dV}_{E_2 > 0}
+    + \underbrace{K_2 q_0 \int_{\R^3} \n\cdot(\nabla\times\n)\,dV}_{E_1}
+    + \underbrace{\frac{\chi_a H^2}{2}\int_{\R^3}(1-n_z^2)\,dV}_{E_0 \ge 0},
+  \end{equation}
+  and $\left.\frac{d}{d\lambda}\Delta E[\n_\lambda]\right|_{\lambda=1} = 0$. Then $E_2 + 3E_0 = -2E_1$ (hence $\Delta E[\n] = \frac{1}{2}(E_2 - E_0)$ and $E_1 < 0$). Writing $F(\lambda) := \Delta E[\n_\lambda]$, we have $F''(1) \ge 0$ if and only if
+  \begin{equation}\label{eq:thm5b_stab}
+    E_2 \;\le\; 3 E_0 \qquad (\text{equivalently } |E_1| \ge E_2\text{ and } \Delta E \le E_0),
+  \end{equation}
+  while a strict local minimum of $F$ at $\lambda=1$ requires $E_2 < 3E_0$: at the degenerate endpoint $E_2 = 3E_0 > 0$, $F'(1)=F''(1)=0$ and $F'''(1) = -2E_2 < 0$, so $F$ has an inflection point at $\lambda=1$ and the field is unstable under dilation. In particular, at zero external field ($H = 0$), no localized soliton in $\R^3$, such as a hopfion or a toron, is stable under dilation. Solitons with $\Delta E < 0$ obey $E_2 < E_0$ and $|E_1| > 2E_2$. (Stability under dilation is necessary for stability under general perturbations, but not sufficient.)
+\end{enumerate}
+\end{theorem}
+
+\subsection{Flow}
+
+In this subsection $\rho$ is the mass density and $\zeta$ the activity; elsewhere $\rho$ is a radius and $\zeta$ a test function.
+
+\begin{theorem}[Viscous dissipation and active flow]\label{thm:ericksen_leslie}
+On a bounded Lipschitz domain $\Omega\subset\R^3$ with no-slip walls $\uvec|_{\partial\Omega}=\bv{0}$ and strong uniform anchoring $\n|_{\partial\Omega}=\ehat_z$, consider the 3D incompressible active Ericksen--Leslie equations~\cite{Leslie1968,Parodi1970,Stewart2004} for the velocity $\uvec$, with constant mass density $\rho > 0$, kinetic energy $E_{\mathrm{kin}} := \frac{\rho}{2}\int_\Omega |\uvec|^2\,dV$, rate-of-strain $\Dten := \frac{1}{2}(\nabla\uvec+(\nabla\uvec)^T)$ ($\tr\Dten=0$), where $(\nabla\uvec)_{ij} = \partial_ju_i$, vorticity $\boldsymbol{\Omega} := \frac{1}{2}(\nabla\uvec-(\nabla\uvec)^T)$, co-rotational derivative $\bv{N} := \partial_t\n + (\uvec\cdot\nabla)\n - \boldsymbol{\Omega}\n$, molecular field $\bv{h}_\perp := -(\frac{\delta E_{\mathrm{OF}}}{\delta\n})_\perp = \gamma_1\bv{N} + \gamma_2(\Dten\n)_\perp$, and active stress $\boldsymbol{\sigma}^{\mathrm{act}} := -\zeta\,\n\otimes\n$ with the activity $\zeta\in\R$. The index $\perp$ denotes the part perpendicular to $\n$. Let the six Leslie viscosities $(\alpha_1,\dots,\alpha_6)$ satisfy Parodi's relation $\alpha_6 - \alpha_5 = \alpha_2 + \alpha_3 =: \gamma_2$ and Leslie's positivity inequalities: $\gamma_1 := \alpha_3-\alpha_2 > 0$, $\eta_{M3} := \frac{1}{2}\alpha_4 > 0$, $\eta_{\mathrm{ext}} := \frac{1}{3}(\alpha_1 + \frac{3}{2}\alpha_4 + \alpha_5 + \alpha_6) > 0$, and $\eta_{\mathrm{bf}} := \frac{1}{4}(2\alpha_4 + \alpha_5 + \alpha_6 - \gamma_2^2/\gamma_1) > 0$. Set $\eta_{M1} := \frac{1}{2}(\alpha_3+\alpha_4+\alpha_6)$, $\eta_{M2} := \frac{1}{2}(-\alpha_2+\alpha_4+\alpha_5)$, $\eta_\perp := \min(\eta_{M3}, \eta_{\mathrm{bf}})$, and $\eta_{\min} := \min(\eta_\perp, \eta_{\mathrm{ext}})$.
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item \textbf{The modes of the dissipation.} In a local orthonormal frame $\{\bv{e}_1,\bv{e}_2,\n\}$ with $D_{ij} := \bv{e}_i\cdot\Dten\bv{e}_j$ for $i,j\in\{1,2\}$, $D_{33} := \n\cdot\Dten\n$ and $\bv{d}_\perp := (\Dten\n)_\perp = (d_1, d_2)$, the viscous dissipation density $\Phi_{\mathrm{EL}} := \alpha_1 D_{33}^2 + \alpha_4|\Dten|^2 + (\alpha_5+\alpha_6)|\Dten\n|^2 + 2\gamma_2\bv{N}\cdot\bv{d}_\perp + \gamma_1|\bv{N}|^2$ admits the exact orthogonal decomposition
+  \begin{equation}\label{eq:thm6a}
+    \Phi_{\mathrm{EL}} = \frac{1}{\gamma_1}|\bv{h}_\perp|^2 + 2\eta_{M3}\!\left(\frac{(D_{11}-D_{22})^2}{2} + 2D_{12}^2\right) + 3\eta_{\mathrm{ext}}\,D_{33}^2 + 4\eta_{\mathrm{bf}}(d_1^2 + d_2^2),
+  \end{equation}
+  where the backflow-reduced out-of-plane shear viscosity satisfies
+  \begin{equation}\label{eq:thm6a_bf}
+    \eta_{\mathrm{bf}} = \eta_{M1} - \frac{\alpha_3^2}{\gamma_1} = \eta_{M2} - \frac{\alpha_2^2}{\gamma_1}.
+  \end{equation}
+  In particular, $\Phi_{\mathrm{EL}} \ge \frac{1}{\gamma_1}|\bv{h}_\perp|^2 + 2\eta_{\min}|\Dten|^2$ pointwise, so backflow can never reduce the effective shear viscosity below $\eta_{\min}$.
+  \item \textbf{Stationary active flow.} We write $\langle\,\cdot\,\rangle$ for the average over time. For any smooth (or weak, with energy equality) statistically stationary 3D active Ericksen--Leslie flow at arbitrary Reynolds and Ericksen numbers ($\langle\frac{d}{dt}(E_{\mathrm{kin}}+E_{\mathrm{OF}})\rangle = 0$), the averaged dissipation and the enstrophy $\mathcal{Z} := \frac{1}{|\Omega|}\int_\Omega |\nabla\times\uvec|^2\,dV$ obey
+  \begin{equation}\label{eq:thm6b}
+    \left\langle\frac{1}{|\Omega|}\int_\Omega \Phi_{\mathrm{EL}}\,dV\right\rangle \;\le\; \frac{\zeta^2}{3\,\eta_{\mathrm{ext}}},
+    \qquad
+    \langle\mathcal{Z}\rangle \;\le\;
+    \begin{cases}
+      \dfrac{\zeta^2}{12\,\eta_\perp(\eta_{\mathrm{ext}} - \eta_\perp)}, & \eta_{\mathrm{ext}} \ge 2\eta_\perp, \\[10pt]
+      \dfrac{\zeta^2}{3\,\eta_{\mathrm{ext}}^2}, & \eta_{\mathrm{ext}} < 2\eta_\perp.
+    \end{cases}
+  \end{equation}
+  Both bounds are attained by suitable constant matrices $\Dten$ with $\bv{h}_\perp = \bv{0}$. We do not claim that smooth flows with no-slip walls attain them; in a smooth domain $D_{33}$ vanishes at the points of the wall with $\nuvec\perp\ehat_z$.
+  \item \textbf{Decay for weak activity.} For equal elastic constants ($K_1=K_2=K_3=K_{24}=K$) with all six Leslie viscosities and any Reynolds number, any smooth solution on $\overline{\Omega}$ that remains in the cone $\n(\bv{x},t)\cdot\ehat_z \ge c_0 > 0$ satisfies $\frac{d}{dt}(E_{\mathrm{kin}} + E_{\mathrm{OF}}) \le 0$ whenever
+  \begin{equation}\label{eq:thm6c}
+    |\zeta| \;\le\; \zeta_c(\Omega) := 2 K c_0\,\lambda_1^D(\Omega)\sqrt{\frac{\eta_{\min}}{\gamma_1}}.
+  \end{equation}
+  Whenever $|\zeta| = (1-\varepsilon)\zeta_c(\Omega)$ with $\varepsilon\in(0,1)$, the total energy decays exponentially at least at the rate $\Lambda_\varepsilon := \varepsilon\min\!\big(\frac{2\eta_{\min}\lambda_1^D(\Omega)}{\rho},\; \frac{2Kc_0^2\lambda_1^D(\Omega)}{\gamma_1}\big) > 0$.
+\end{enumerate}
+\end{theorem}
+
+\section{Proof of Theorem~\ref{thm:aniso_bcl}}\label{sec:proof_thm1}
+
+\begin{proof}[Proof of Theorem~\ref{thm:aniso_bcl}]
+We proceed in six numbered steps.
+
+\textbf{Step 1.1 (A divergence identity).}
+Fix any unit vector $\ehat \in S^2$ and set $u(\bv{x}) := \n(\bv{x})\cdot\ehat \in [-1, 1]$. At any smooth point with $|u| < 1$ (and by continuity at $u = \pm 1$), choose a right-handed orthonormal frame $\{\bv{e}_1, \bv{e}_2, \n\}$ such that $\ehat = u\n - s_\theta\bv{e}_1$ with $s_\theta := \sqrt{1 - u^2} \ge 0$. Set $A_{ij} := \bv{e}_i\cdot(\bv{e}_j\cdot\nabla)\n$ ($i,j\in\{1,2\}$) and $B_i := -\bv{e}_i\cdot(\n\cdot\nabla)\n$ ($i\in\{1,2\}$). Then $S = A_{11}+A_{22}$, $T = A_{21}-A_{12}$, $\Bvec = B_1\bv{e}_1 + B_2\bv{e}_2$, $\Vvec(\n) = -B_1\bv{e}_1 - B_2\bv{e}_2 - (A_{11}+A_{22})\n$, and the frame components of $\Dten_{\mathrm{top}}(\n)$ are $D_3 = A_{11}A_{22} - A_{12}A_{21}$, $D_1 = A_{22}B_1 - A_{12}B_2$, and $D_2 = B_2 A_{11} - B_1 A_{21}$. Hence $N(\n) = -2 D_3$ and $\ehat\cdot\Dten_{\mathrm{top}}(\n) = u D_3 - s_\theta D_1$. Since $\nabla u = (\nabla\n)^T\ehat = -s_\theta(\nabla\n)^T\bv{e}_1 = -s_\theta(A_{11}\bv{e}_1 + A_{12}\bv{e}_2 - B_1\n)$, direct contraction yields the exact identity
+\begin{equation}\label{eq:nonlin_div_id}
+  \nabla u\cdot\Vvec(\n) = -s_\theta\big(-A_{11}B_1 - A_{12}B_2 + B_1(A_{11}+A_{22})\big) = -s_\theta D_1,
+\end{equation}
+so for every $h \in C^1([-1, 1])$,
+\begin{equation}\label{eq:div_hV}
+  \nabla\cdot\big(h(u)\Vvec(\n)\big) = -2h(u)D_3 - s_\theta h'(u)D_1.
+\end{equation}
+
+\textbf{Step 1.2 (Two $3\times3$ matrices).}
+For $h \in C^1([-1, 1])$ and $\Phi \in C^0([-1, 1])$, form the pointwise quadratic excess
+\begin{equation}\label{eq:Q_excess}
+  \mathcal{Q}(\bv{x}) := f_0(\n, \nabla\n) + \frac{1}{2}\nabla\cdot\big(h(u)\Vvec(\n)\big) - \Phi(u)\big(\ehat\cdot\Dten_{\mathrm{top}}(\n)\big).
+\end{equation}
+Substituting~\eqref{eq:div_hV} and setting $p(u) := h(u) + u\Phi(u)$ and $r(u) := 2\Phi(u) - h'(u)$, we obtain $\mathcal{Q} = \frac{1}{2}\bv{z}^T M \bv{z}$ in $\bv{z} = (A_{11}, A_{22}, B_1, A_{12}, A_{21}, B_2)^T \in \R^6$, where $M = \operatorname{diag}(M_1, M_2)$ splits with identically zero off-diagonal $3\times 3$ coupling into
+\begin{equation}\label{eq:M1_M2}
+  M_1 = \begin{pmatrix} K_1 & K_1 - p & 0 \\ K_1 - p & K_1 & \tfrac{1}{2}s_\theta r \\ 0 & \tfrac{1}{2}s_\theta r & K_3 \end{pmatrix},
+  \qquad
+  M_2 = \begin{pmatrix} K_2 & p - K_2 & -\tfrac{1}{2}s_\theta r \\ p - K_2 & K_2 & 0 \\ -\tfrac{1}{2}s_\theta r & 0 & K_3 \end{pmatrix}.
+\end{equation}
+The leading $2\times 2$ principal minors are $p(2K_i - p)$ and the full $3\times 3$ determinants are $\det(M_i) = \frac{K_i}{4}\big[\frac{4K_3}{K_i}p(2K_i-p) - (1-u^2)r^2\big]$ ($i=1,2$), while the remaining principal minors are $K_i > 0$, $K_3 > 0$, and $K_i K_3 - \frac{1}{4}(1-u^2)r^2 \ge \frac{K_3}{K_i}(K_i - p)^2 \ge 0$ whenever $\det(M_i)\ge 0$. Since $2p - p^2/K_i$ is non-decreasing in $K_i$, Sylvester's criterion shows that $M_1, M_2 \succeq 0$ simultaneously if and only if
+\begin{equation}\label{eq:schur_cond}
+  0 \le p(u) \le 2K_{\min} \qquad\text{and}\qquad (1-u^2)\,r(u)^2 \le \frac{4K_3}{K_{\min}}\,p(u)\big(2K_{\min}-p(u)\big).
+\end{equation}
+
+\textbf{Step 1.3 (The functions $h_*$ and $\Phi_*$).}
+The function $\mathcal{W}$ of~\eqref{eq:hstar_Phistar} is positive, even and real-analytic on $[-1,1]$. Set
+\begin{equation}\label{eq:pstar_rstar}
+  p_*(u) := K_{\min}\!\left(1 + \frac{K_{\min} u}{\mathcal{W}(u)}\right), \qquad r_*(u) := \frac{2K_{\min} K_3}{\mathcal{W}(u)}.
+\end{equation}
+Since $|K_{\min} u / \mathcal{W}(u)| \le 1$, we have $p_*(u) \in [0, 2K_{\min}]$ and $p_*(u)(2K_{\min}-p_*(u)) = K_{\min}^3 K_3(1-u^2)/\mathcal{W}(u)^2$, so $(1-u^2)r_*(u)^2 = \frac{4K_3}{K_{\min}}p_*(u)(2K_{\min}-p_*(u))$ saturates~\eqref{eq:schur_cond} with exact equality at every $u \in [-1, 1]$. We look for $h_*$ and $\Phi_*$ with these $p_*$ and $r_*$. Eliminating $\Phi_*$ between $p_* = h_* + u\Phi_*$ and $r_* = 2\Phi_* - h_*'$ yields the first-order ODE $\frac{d}{du}(u^2 h_*(u)) = 2u p_*(u) - u^2 r_*(u) = \frac{d}{du}(K_{\min} u^2 + u \mathcal{W}(u)) - \frac{K_{\min} K_3}{\mathcal{W}(u)}$. Integrating from $0$ to $u$ and substituting $t = us$ gives exactly the function $h_*$ of~\eqref{eq:hstar_Phistar}, and $(p_*(u)-h_*(u))/u$ is the function $\Phi_*$ there. Both are real-analytic on $[-1, 1]$. Directly from~\eqref{eq:hstar_Phistar}, $h_*(u) - K_{\min}$ is odd and real-analytic with $h_*(0) = K_{\min}$, while $\Phi_*$ is even and real-analytic with $\Phi_*(0) = \sqrt{K_{\min}/K_3}(\frac{1}{3}K_{\min}+\frac{2}{3}K_3) > 0$. Moreover, $\Phi_*(u) > 0$ on $[-1, 1]$: for $K_3 \ge K_{\min}$ both terms in $\Phi_*(u)$ are manifestly positive, while for $K_3 < K_{\min}$ and $u\neq 0$, integrating $\frac{d}{ds}(s \mathcal{W}(us)) = \mathcal{W}(us) + \frac{K_{\min}(K_{\min}-K_3)u^2 s^2}{\mathcal{W}(us)}$ and substituting $\mathcal{W}(u)^2 = K_{\min}^2 u^2 + K_{\min}K_3(1-u^2)$ yields $u^2\Phi_*(u) = K_{\min}K_3\big[\int_0^1 \frac{ds}{\mathcal{W}(us)} - \frac{1-u^2}{\mathcal{W}(u)}\big] > 0$ since $\mathcal{W}(us) \le \mathcal{W}(u)$ on $s\in[0,1]$. Integrating $2\Phi_*(u) = h_*'(u) + r_*(u)$ over $[-1, 1]$ and using $h_*(1) - h_*(-1) = \int_{-1}^1 (2u p_*(u) - u^2 r_*(u))\,du$ gives
+\begin{equation}\label{eq:Phi_integral}
+  \int_{-1}^{1}\Phi_*(u)\,du = \frac{1}{2}\int_{-1}^{1}\big[2u p_*(u) + (1-u^2)r_*(u)\big]\,du = \int_{-1}^{1} \mathcal{W}(u)\,du = 2 K_{\mathrm{eff}}(K_{\min}, K_3),
+\end{equation}
+and elementary integration of $\mathcal{W}(u)$ yields the closed-form $\arsinh$/$\arcsin$ branches in~\eqref{eq:Keff}. Evenness of $\Phi_*$ implies $\int_0^1 \Phi_*(u)\,du = \int_{-1}^0 \Phi_*(u)\,du = K_{\mathrm{eff}}(K_{\min}, K_3)$.
+
+\textbf{Step 1.4 (Integration: Part~(a)).}
+For a bounded Lipschitz domain $\Omega$, the standing hypothesis ensures that the constant extension $\tilde{\n} := \n\mathbf{1}_\Omega + \n_\infty\mathbf{1}_{\R^3\setminus\Omega}$ lies in $\dot{W}^{1,2}(\R^3; S^2)$ and carries zero boundary topological charge on $\partial\Omega$, i.e., $\frac{1}{4\pi}\nabla\cdot\Dten_{\mathrm{top}}(\tilde{\n}) = \sum_{j=1}^m d_j\delta_{a_j}$ in $\mathcal{D}'(\R^3)$ (which rules out boundary-concentrated dipoles of $O(\epsilon)$ energy on $\partial\Omega$). Taking an open ball $B_R \supset \overline{\Omega}$ (or containing $\operatorname{supp}(\nabla\n)$ in the whole-space case), it suffices to treat $B_R$ with $\n \equiv \n_\infty$ near $\partial B_R$. First let $\n \in R^\infty(B_R; S^2)$ with $\n \equiv \n_\infty$ near $\partial B_R$ and interior singularities $\{a_1,\dots,a_m\}$. For each $j$, $g_j(r) := \int_{\partial B_r(a_j)} |\nabla\n|^2\,dS \in L^1(0,\delta)$, forcing $\liminf_{r\downarrow 0} r^2 g_j(r) = 0$. Pick $\epsilon_k \downarrow 0$ with $\epsilon_k^2 g_j(\epsilon_k) \to 0$ for all $j$, and set $\Omega_{\epsilon_k} := B_R\setminus\bigcup_{j=1}^m \overline{B_{\epsilon_k}(a_j)}$. Since $|\Vvec(\n)| \le 2|\nabla\n|$ and $\|h_*\|_\infty < \infty$, Cauchy--Schwarz on each sphere $\partial B_{\epsilon_k}(a_j)$ of area $4\pi\epsilon_k^2$ gives
+\[
+  \left|\int_{\partial B_{\epsilon_k}(a_j)} (h_*(u)-K_{24})\Vvec(\n)\cdot\nuvec\,dS\right|
+  \le 2(\|h_*\|_\infty + |K_{24}|)\sqrt{4\pi\epsilon_k^2 g_j(\epsilon_k)} \xrightarrow{k\to\infty} 0,
+\]
+while the outer flux on $\partial B_R$ vanishes identically. Because $|\nabla\cdot((h_*(u)-K_{24})\Vvec(\n))| \le (2\|h_*\|_\infty + 2|K_{24}| + \|h_*'\|_\infty)|\nabla\n|^2 \in L^1(B_R)$, dominated convergence yields $\int_{B_R} \frac{1}{2}\nabla\cdot((h_*(u)-K_{24})\Vvec(\n))\,dV = 0$ (and in particular $\int_{B_R} N(\n)\,dV = 0$, confirming $K_{24}$-independence). By Bethuel's density theorem~\cite{Bethuel1991}, any $\n \in W^{1,2}(B_R; S^2)$ with $\n\equiv\n_\infty$ near $\partial B_R$ is the strong $W^{1,2}$-limit of a sequence $\n_k \in R^\infty(B_R; S^2)$ with $\n_k\equiv\n_\infty$ near $\partial B_R$; since $h_*$ and $h_*'$ are bounded and continuous on $[-1, 1]$ and $\nabla\n_k \to \nabla\n$ strongly in $L^2(B_R)$, the integral $\int_{B_R} \frac{1}{2}\nabla\cdot((h_*(\n_k\cdot\ehat)-K_{24})\Vvec(\n_k))\,dV = 0$ passes to $0$ in the $W^{1,2}$ limit as well. Integrating $\mathcal{Q} \ge 0$ over $B_R$ therefore yields
+\[
+  E_{\mathrm{OF}}[\n] = \int_{B_R} \Big(f_0 + \frac{1}{2}\nabla\cdot(h_*(u)\Vvec(\n))\Big)\,dV \;\ge\; \int_{B_R} \Phi_*(\n\cdot\ehat)\,\big(\ehat\cdot\Dten_{\mathrm{top}}(\n)\big)\,dV.
+\]
+Since $\omega_{\Phi_*} := \Phi_*(\bv{y}\cdot\ehat)\,\omega_{S^2}$ is a smooth closed 2-form on $S^2$ with $\int_{S^2}\omega_{\Phi_*} = 2\pi\int_{-1}^1 \Phi_*(u)\,du = 4\pi K_{\mathrm{eff}}(K_{\min}, K_3)$, the difference $\omega_{\Phi_*} - K_{\mathrm{eff}}\omega_{S^2}$ is exact ($\omega_{\Phi_*} - K_{\mathrm{eff}}\omega_{S^2} = d\alpha$ for a smooth 1-form $\alpha$ on $S^2$), so for every $\n_k \in R^\infty(B_R; S^2)$ and $\zeta\in C_c^\infty(B_R)$ Stokes' theorem on $\Omega_{\epsilon_k}$ and $\epsilon_k^2 g_j(\epsilon_k)\to 0$ yield $\int_{B_R} d\zeta\wedge \n_k^*(\omega_{\Phi_*} - K_{\mathrm{eff}}\omega_{S^2}) = 0$, which passes strongly in $W^{1,2}$ to $\nabla\cdot(\Phi_*(\n\cdot\ehat)\Dten_{\mathrm{top}}(\n)) = K_{\mathrm{eff}}(K_{\min}, K_3)\nabla\cdot\Dten_{\mathrm{top}}(\n) = 4\pi K_{\mathrm{eff}}(K_{\min}, K_3)\sum_{j=1}^m d_j\delta_{a_j}$ in $\mathcal{D}'(B_R)$~\cite{BrezisCoronLieb1986}. Testing against $\zeta(\bv{x}) := \chi(\bv{x})(-\bv{x}\cdot\ehat) \in C_c^\infty(B_R)$ (with $\chi \in C_c^\infty(B_R)$ satisfying $\chi \equiv 1$ on $\operatorname{supp}(\nabla\n)$) gives $E_{\mathrm{OF}}[\n] \ge -4\pi K_{\mathrm{eff}}(K_{\min},K_3)\,\ehat\cdot\sum_{j=1}^m d_j a_j$. Choosing $\ehat = -\bv{P}/|\bv{P}|$ for $\bv{P} := \sum_{j=1}^m d_j a_j \neq \bv{0}$ proves~\eqref{eq:thm1a}.
+
+\textbf{Step 1.5 (Fields with almost the least energy: Part~(b)).}
+By simultaneous $SO(3)$ rotation of domain and target (leaving $w_{\mathrm{OF}}$ invariant), place $a_- = (0,0,0)$ and $a_+ = (0,0,L)$ while keeping the prescribed far-field unit vector $\n_\infty \in S^2$ arbitrary. In cylindrical coordinates $(\rho,\phi,z)$ with $s := \ln\rho$ and $\dot{\theta} := \rho\theta'$:
+\begin{itemize}[leftmargin=1.5em]
+  \item \emph{Twisted Bloch tube ($K_2 \le K_1$):} $\n_{\mathrm{tube}}(\rho,\phi) = -\sin\theta_0(\rho)\hat{\boldsymbol{\phi}} + \cos\theta_0(\rho)\ehat_z$ ($\theta_0(0)=\pi$, $\theta_0(\infty)=0$) has $S\equiv 0$ (solenoidal in the ideal tube interior; global compactly constant perturbations of $\n_\infty$ cannot be globally divergence-free), $T = -(\theta_0' + \frac{\sin\theta_0\cos\theta_0}{\rho})$, $|\Bvec| = \frac{\sin^2\theta_0}{\rho}$, and 2D cross-section energy
+  \[
+    \pi\int_{-\infty}^\infty \!\Big[K_2\dot{\theta}_0^2 + \big(K_2\cos^2\theta_0 + K_3\sin^2\theta_0\big)\sin^2\theta_0\Big]\,ds
+  \]
+  (since $\int_{-\infty}^\infty 2K_2\dot{\theta}_0\sin\theta_0\cos\theta_0\,ds = K_2[\sin^2\theta_0]_\pi^0 = 0$). Solving
+  \[
+    \dot{\theta}_0 = -\sin\theta_0\sqrt{\cos^2\theta_0 + (K_3/K_2)\sin^2\theta_0}
+  \]
+  attains the exact cross-section energy
+  \[
+    2\pi\sqrt{K_2}\int_0^\pi \sin\theta\sqrt{K_2\cos^2\theta+K_3\sin^2\theta}\,d\theta = 4\pi K_{\mathrm{eff}}(K_2, K_3)
+  \]
+  per unit length (with identical energy for either handedness $\pm\sin\theta_0\hat{\boldsymbol{\phi}}$).
+  \item \emph{Splayed N\'eel tube ($K_1 \le K_2$):} $\n_{\mathrm{tube}}(\rho,\phi) = \sin\theta_0(\rho)\hat{\boldsymbol{\rho}} + \cos\theta_0(\rho)\ehat_z$ ($\theta_0(0)=\pi$, $\theta_0(\infty)=0$) has $T\equiv 0$, $S = \theta_0'\cos\theta_0 + \frac{\sin\theta_0}{\rho}$, $|\Bvec| = |\theta_0'\sin\theta_0|$, and 2D cross-section energy $\pi\int_{-\infty}^\infty [(K_1\cos^2\theta_0+K_3\sin^2\theta_0)\dot{\theta}_0^2 + K_1\sin^2\theta_0]\,ds$. Solving $\dot{\theta}_0 = -\sqrt{K_1}\sin\theta_0/\sqrt{K_1\cos^2\theta_0+K_3\sin^2\theta_0}$ attains $4\pi K_{\mathrm{eff}}(K_1, K_3)$ per unit length.
+\end{itemize}
+Both profiles are smooth on $\R^2$ (as $\theta_0(\rho) = \pi - c_0\rho + O(\rho^3)$ near $\rho=0$) and decay as $\theta_0(\rho) = O(\rho^{-1})$, $|\theta_0'(\rho)| = O(\rho^{-2})$ as $\rho\to\infty$. Fix $\eta \in (0, 1/4)$, $\delta \in (0, \min(L/8, 1/4))$, set $\varepsilon := \delta^2$ and $\sigma := \eta\varepsilon$, and choose $\chi \in C^\infty([0,\infty);[0,1])$ with $\chi\equiv 1$ on $[0,1/4]$ and $\chi\equiv 0$ on $[1/2,\infty)$. Replacing $\theta_0(\rho)$ by $\theta_{\varepsilon,\eta}(\rho) := \chi(\rho/\varepsilon)\theta_0(\rho/\sigma)$ yields a smooth 2D map $\n_{\varepsilon,\eta} \in C^\infty(\R^2; S^2)$ equal to $\ehat_z$ for $\rho \ge \varepsilon/2$, with 2D energy $E_{2\mathrm{D}}(\eta) = 4\pi K_{\mathrm{eff}}(K_{\min}, K_3) + O(\eta^2)$ (independent of $\varepsilon$ by 2D scale invariance). Next pick $s_\delta \in C^\infty((0,L);(0,1])$ with $s_\delta(z) = z/\delta$ on $(0,\delta/2]$, $s_\delta(z) = 1$ on $[\delta, L-\delta]$, $s_\delta(z) = (L-z)/\delta$ on $[L-\delta/2, L)$, and $|s_\delta'(z)| \le 2/\delta$, and define $\n_{\mathrm{inner}}(\rho,\phi,z) := \n_{\varepsilon,\eta}(\rho/s_\delta(z), \phi)$ for $z\in(0,L)$ and $\n_{\mathrm{inner}} \equiv \ehat_z$ for $z \le 0$ or $z \ge L$. Then $\n_{\mathrm{inner}} \in C^\infty(\R^3\setminus\{a_-, a_+\}; S^2)$, $\n_{\mathrm{inner}} \equiv \ehat_z$ whenever $\dist(\bv{x}, [a_-,a_+]) \ge \varepsilon/2$, and every small sphere $\partial B_r(a_\pm)$ ($r<\delta/2$) maps a polar cap of opening angle $\arctan(\varepsilon/(2\delta))$ smoothly onto $S^2$ with exact degree $\pm 1$ and equals $\ehat_z$ elsewhere. Substituting $\xi = \rho/s_\delta(z)$ ($\rho\,d\rho = s_\delta^2\xi\,d\xi$) on $(0,\delta)$ and $(L-\delta, L)$ gives exact $s_\delta^2$-cancellation in the transverse gradient ($O(\delta)$ energy) and $|\partial_z\n_{\mathrm{inner}}|^2\rho\,d\rho \le \frac{\varepsilon^2}{\delta^2}|\nabla_{\xi,\phi}\n_{\varepsilon,\eta}|^2\xi\,d\xi$ ($O(\varepsilon^2/\delta) = O(\delta^3)$ energy), so $E_{\mathrm{OF}}[\n_{\mathrm{inner}}] = (L-2\delta)E_{2\mathrm{D}}(\eta) + O(\delta)$.
+
+Finally, to match an arbitrary prescribed far-field unit vector $\n_\infty \in S^2$, let $\gamma:[0,1]\to S^2$ be a constant-speed geodesic from $\ehat_z$ to $\n_\infty$ of length $\alpha \le \pi$, let $\tilde{d} \in C^\infty(\R^3\setminus[a_-,a_+])$ be an $(\varepsilon/8)$-mollification of $d(\bv{x}) := \dist(\bv{x},[a_-,a_+])$ ($|\tilde{d}-d|\le\varepsilon/8$, $|\nabla\tilde{d}|\le 1$), pick $\psi\in C^\infty(\R;[0,1])$ with $\psi\equiv 0$ on $(-\infty,1/8]$ and $\psi\equiv 1$ on $[7/8,\infty)$, and set $\tau(\bv{x}) := \psi\!\big(\frac{\ln(\tilde{d}(\bv{x})/\varepsilon)}{\ln(\sqrt{\varepsilon}/\varepsilon)}\big)$. Define $\n_{\delta,\eta}(\bv{x}) := \n_{\mathrm{inner}}(\bv{x})$ for $\tilde{d}(\bv{x}) \le \varepsilon$ and $\gamma(\tau(\bv{x}))$ for $\tilde{d}(\bv{x}) \ge \varepsilon$. Since $\n_{\mathrm{inner}}\equiv\ehat_z$ and $\tau\equiv 0$ on the open overlap $\{\frac{5}{8}\varepsilon < \tilde{d} < \varepsilon^{15/16}\}$ (which strictly contains the gluing surface $\{\tilde{d}=\varepsilon\}$ because $\varepsilon < 1$), $\n_{\delta,\eta} \in R^\infty(\R^3; S^2)$ is $C^\infty$ on $\R^3\setminus\{a_-,a_+\}$, equals $\n_\infty$ outside $\{\tilde{d} \le \sqrt{\varepsilon}\}$, and carries degrees $\pm 1$ at $a_\pm$. By Steiner's formula for the capsule shell $\{\frac{7}{8}\varepsilon \le d \le \frac{9}{8}\sqrt{\varepsilon}\}$ (surface area $2\pi L d + 4\pi d^2$), the layer in which $\n$ rotates contributes at most, with $K_{\max} := \max(K_1,K_2,K_3)$ and a constant $C$,
+\[
+  C K_{\max}\int_{\frac{7}{8}\varepsilon}^{\frac{9}{8}\sqrt{\varepsilon}} \frac{2\pi L d + 4\pi d^2}{d^2|\ln\varepsilon|^2}\,dd
+  = O\!\left(\frac{L}{|\ln\varepsilon|} + \frac{\sqrt{\varepsilon}}{|\ln\varepsilon|^2}\right).
+\] Taking $\delta\downarrow 0$ ($\varepsilon = \delta^2$) first and then $\eta\downarrow 0$ yields $\limsup E_{\mathrm{OF}}[\n_{\delta,\eta}] \le 4\pi K_{\mathrm{eff}}(K_{\min}, K_3) L$, matching~\eqref{eq:thm1a}. Finally, $\lim_{K_3\downarrow 0^+} K_{\mathrm{eff}}(K_{\min}, K_3) = \frac{1}{2}\int_{-1}^1 K_{\min}|u|\,du = \frac{1}{2}K_{\min}$.
+
+\textbf{Step 1.6 (The least ratio: Part~(c)).}
+Decompose the $2\times 2$ tangential gradient matrix $A = \frac{S}{2}\bv{I}_2 + \frac{T}{2}\bv{J} + \Delta$ ($\bv{J}$ is the rotation by $90^\circ$, $\tr\Delta=0$, $\Delta=\Delta^T$) with $r := \frac{1}{2}\sqrt{S^2+T^2}$ and $\delta := |\Delta|_F/\sqrt{2}$, defining $P := r+\delta \ge 0$ and the signed quantity $Q := r-\delta \in [-P, P]$ so that the singular values of $A$ are $P$ and $|Q|$ and $D_3 = PQ$. Then $|\Dten_{\mathrm{top}}| \le P\sqrt{Q^2 + |\Bvec|^2} =: P R$ (with equality when $\Bvec$ aligns with the leading singular vector of $\operatorname{cof} A$). Writing $u := Q/R \in [-1,1]$, the exact inequality $w_{\mathrm{OF}} \ge (2K_{\min}-K_{24})r^2 + K_{24}\delta^2 + \frac{K_3}{2}|\Bvec|^2 = (K_{\min}-K_{24})PQ + \frac{K_{\min}}{2}P^2 + \frac{K_{\min}-K_3}{2}Q^2 + \frac{K_3}{2}R^2$ divides by $PR$ to give
+\begin{align*}
+  \frac{w_{\mathrm{OF}}}{|\Dten_{\mathrm{top}}|} &\;\ge\; \frac{K_{\min}}{2}\frac{P}{R} + \frac{K_3 + (K_{\min}-K_3)u^2}{2}\frac{R}{P} + (K_{\min}-K_{24})u \\
+  &\;\ge\; \sqrt{K_{\min}\big(K_3 + (K_{\min}-K_3)u^2\big)} + (K_{\min}-K_{24})u,
+\end{align*}
+with equality attained by choosing $P/R$ at the AM--GM optimum $(P/R)^2 = u^2 + (K_3/K_{\min})(1-u^2) \ge u^2$ (guaranteeing $P \ge |Q|$ and hence valid $r = \frac{P+Q}{2} \ge 0$, $\delta = \frac{P-Q}{2} \ge 0$ for every $u\in[-1,1]$) and concentrating $r$ in the softer of $K_1, K_2$. Minimizing this smooth function of $u \in [-1,1]$: for $K_3 \ge K_{\min}$ it is concave in $u$, so the minimum lies at $u = \pm 1$, giving $\min(2K_{\min}-K_{24}, K_{24})$; for $K_3 < K_{\min}$ it is strictly convex in $u$, attaining an interior minimum iff $|K_{\min}-K_{24}| < K_{\min}-K_3$, yielding~\eqref{eq:thm1c}. When $\int_\Omega N(\n)\,dV = 0$, replacing $K_{24}$ by any $\lambda \in [0, 2K_{\min}]$ preserves $E_{\mathrm{OF}}$; maximizing~\eqref{eq:thm1c} over $\lambda$ selects $\lambda = K_{\min}$, giving $\min(K_{\min}, \sqrt{K_{\min} K_3})$. Pairing $|\Dten_{\mathrm{top}}(\n)| \ge \nabla\zeta\cdot\Dten_{\mathrm{top}}(\n)$ against arbitrary 1-Lipschitz $\zeta$~\cite{BrezisCoronLieb1986} proves~\eqref{eq:thm1c_Lmin}.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:capillary_colloid}}\label{sec:proof_thm2}
+
+\begin{proof}[Proof of Theorem~\ref{thm:capillary_colloid}]
+\textbf{Step 2.1 (Capillaries: Part~(a)).}
+Apply Step~1.2--1.3 with $\ehat = \pm\ehat_z$: $w_{\mathrm{OF}} \ge \Phi_*(\n\cdot\ehat)(\ehat\cdot\Dten_{\mathrm{top}}(\n)) + \frac{1}{2}\nabla\cdot((K_{24} - h_*(\n\cdot\ehat))\Vvec(\n))$. Because $\Vvec(\n)\cdot\nuvec = (\n_\tau\cdot\nabla_\tau\n)\cdot\nuvec - (\n\cdot\nuvec)(\nabla_\tau\cdot\n_\tau) - (\n\cdot\nuvec)^2(\nabla_\tau\cdot\nuvec)$ (where $\n_\tau := \n - (\n\cdot\nuvec)\nuvec$ and $\nabla_\tau\cdot\nuvec = 2H$) depends solely on tangential derivatives of $\n$ along any smooth boundary piece and the surface curvature, the boundary flux $(K_{24}-h_*(\n\cdot\ehat))\Vvec(\n)\cdot\nuvec$ is well-defined on $W^{1,2}(\Omega_{\mathrm{cyl}}; S^2)$ via $H^{1/2}$--$H^{-1/2}$ pairing and distributional null-Lagrangian identities (approximating by smooth maps matching the smooth lateral trace, as in Step~1.4). On the lateral wall $\partial D_R \times (0, L)$, both $\n = \hat{\bv{r}}$ and $\n = \hat{\boldsymbol{\phi}}$ satisfy $u \equiv 0$, hence $h_*(u) \equiv h_*(0) = K_{\min}$, and $\Vvec(\n)\cdot\hat{\bv{r}} = -1/R$ identically in both cases (since $(\hat{\bv{r}}\cdot\nabla)\hat{\bv{r}}=\bv{0}$, $\nabla\cdot\hat{\bv{r}}=1/R$; $(\hat{\boldsymbol{\phi}}\cdot\nabla)\hat{\boldsymbol{\phi}}=-\hat{\bv{r}}/R$, $\nabla\cdot\hat{\boldsymbol{\phi}}=0$). By $z$-periodicity or the matching calibrated end-face flux condition, the cap integrals at $z=0$ and $z=L$ cancel, so the divergence integral equals $\frac{K_{24}-K_{\min}}{2}(-1/R)(2\pi R L) = \pi(K_{\min}-K_{24})L$. For a.e.\ $z \in (0,L)$, the disk restriction $\n(\cdot, z) \in W^{1,2}(D_R; S^2)$ has boundary winding number $+1$ on the equator $\{u=0\}$; gluing a smooth hemisphere cap onto $\partial D_R$ that maps $\partial D_R$ to the equator with winding $+1$ and covers $S^2_\mp$ once produces a $W^{1,2}(S^2; S^2)$ map with well-defined integer Brouwer degree, so the relative hemisphere degrees $d_\pm(z) := \deg(\n(\cdot,z), S^2_\pm)$ are a.e.\ well-defined integers obeying $d_+(z) - d_-(z) = 1$. To show $d_\pm(z)$ are independent of $z$ (excluding boundary-pinched disk bubbles on $\partial D_R$), consider the constant-wall radial extension $\tilde{\n}$ on $\R^2\times(0,L)$: since $\hat{\bv{r}}$ and $\hat{\boldsymbol{\phi}}$ are independent of $z$ and have rank-1 gradients, $\Dten_{\mathrm{top}}(\tilde{\n}) \equiv \bv{0}$ for $\rho > R$. Because $\nabla\cdot\Dten_{\mathrm{top}}(\tilde{\n}) = 0$ in $\mathcal{D}'(\R^2\times(0,L))$, for any smooth closed 2-form $\omega_\pm$ supported in $S^2_\pm$ with $\int_{S^2_\pm}\omega_\pm = 1$, we have $\nabla\cdot(\tilde{\n}^*\omega_\pm) = 0$ in $\mathcal{D}'(\R^2\times(0,L))$~\cite{BrezisCoronLieb1986}; testing against $\chi(\rho)\eta(z)$ ($\chi\in C_c^\infty(\R^2)$ with $\chi\equiv 1$ on $D_{R+1}$, $\eta\in C_c^\infty(0,L)$) yields $\int_0^L \eta'(z) d_\pm(z)\,dz = 0$, so $d_+$ and $d_-$ are $z$-independent integers on $(0,L)$. Hence $d_+ + d_- = 2d_- + 1$ is odd and $|d_+ + d_-| \ge 1$ uniformly in $z$. Choosing one global sign $\ehat = \pm\ehat_z$ so that $\pm(d_+ + d_-) = |d_+ + d_-| \ge 1$, evenness of $\Phi_*$ ($\int_{S^2_\pm}\Phi_*\,d\sigma = 2\pi K_{\mathrm{eff}}(K_{\min}, K_3)$) and Fubini's theorem give $\int_{\Omega_{\mathrm{cyl}}}\Phi_*(\n\cdot\ehat)(\ehat\cdot\Dten_{\mathrm{top}}(\n))\,dV \ge 2\pi K_{\mathrm{eff}}(K_{\min}, K_3) L$, proving~\eqref{eq:thm2a}. Attainment for homeotropic ($K_1\le K_2$) and circular tangential ($K_2\le K_1$) anchoring follows directly from the half-sphere ($\theta \in [0,\pi/2]$) Bogomol'nyi profiles of Step~1.5, where the total-derivative term $K_{\min}[\sin^2\theta]_0^{\pi/2} = K_{\min}$ adds $+\pi K_{\min} L$ and the bare saddle-splay contributes $-\pi K_{24} L$, matching~\eqref{eq:thm2a} identically.
+
+For weak Rapini--Papoular homeotropic anchoring with the meridional $z$-invariant wall trace $\n|_{\partial D_R\times(0,L)} = \sqrt{1-u_R^2}\,\hat{\bv{r}} + u_R\,\ehat_z$ (constant $u_R\in[0,1]$ without loss of generality by combining inversion $\n\mapsto -\n$ and simultaneous axial reflection $(x,y,z)\mapsto(x,y,-z)$, $(n_x,n_y,n_z)\mapsto(n_x,n_y,-n_z)$, so azimuthal component $b\equiv 0$ and $\partial_z n_r = \partial_z n_z = 0$ on $r=R$), the radial derivative cancels identically in $\Vvec(\n)\cdot\hat{\bv{r}} = -(1-u_R^2)/R$, giving anchoring energy $\pi R W u_R^2 L$. By the same radial-extension argument as above, the spherical-cap degrees above and below the wall latitude $\{u = u_R\}$ are $z$-independent integers $(d_N, d_S) = (k+1, k)$ ($k\in\Z$); for $k\ge 0$, setting $\ehat = +\ehat_z$ yields $\mathcal{E}_+(u_R) + 4\pi k K_{\mathrm{eff}} \ge \mathcal{E}_+(u_R) := 2\pi\int_{u_R}^1\Phi_*(t)\,dt + \pi(h_*(u_R)-K_{24})(1-u_R^2)$ per unit length, while for $k\le -1$, setting $\ehat = -\ehat_z$ yields $\mathcal{E}_-(u_R) + 4\pi(-1-k)K_{\mathrm{eff}} \ge \mathcal{E}_-(u_R) := 2\pi\int_{-u_R}^1\Phi_*(t)\,dt + \pi(h_*(-u_R)-K_{24})(1-u_R^2)$. Using $2\Phi_*(u) = h_*'(u) + r_*(u)$, oddness $h_*(-u_R)-h_*(u_R) = -2(h_*(u_R)-K_{\min})$, and the Step~1.3 ODE integral $u_R^2(h_*(u_R)-K_{\min}) = u_R \mathcal{W}(u_R) - K_{\min}K_3\int_0^{u_R} \frac{dt}{\mathcal{W}(t)}$ gives the exact identity
+\[
+\begin{aligned}
+  \frac{\mathcal{E}_-(u_R) - \mathcal{E}_+(u_R)}{\pi} &= 4\int_0^{u_R}\Phi_*(t)\,dt - 2\big(h_*(u_R)-K_{\min}\big)(1-u_R^2) \\
+  &= 2u_R \mathcal{W}(u_R) + 2K_{\min}K_3\int_0^{u_R}\frac{dt}{\mathcal{W}(t)} \;\ge\; 0
+\end{aligned}
+\]
+(strictly positive for every $u_R \in (0, 1]$), so $\mathcal{E}_+(u_R)$ governs unconditionally across all $k\in\Z$. Moreover, differentiating $G(u) := 2\int_u^1 \Phi_*(t)\,dt + (h_*(u)-K_{\min})(1-u^2)$ and using $2\Phi_* = h_*' + r_*$ together with $u^2 h_*' + 2u h_* = 2u p_* - u^2 r_*$ yields
+\[
+  G'(u) = -2\Phi_*(u) + h_*'(u)(1-u^2) - 2u\big(h_*(u)-K_{\min}\big)
+  = -2u\big(p_*(u)-K_{\min}\big) - (1-u^2)r_*(u) = -2\mathcal{W}(u).
+\]
+Since $G(1) = 0$, integrating from $u_R$ to $1$ gives the exact simplification $\mathcal{E}_+(u_R)/\pi = 2\int_{u_R}^1 \mathcal{W}(t)\,dt + (K_{\min}-K_{24})(1-u_R^2)$, proving~\eqref{eq:thm2a_weak} for $u_R \in [0, 1)$ (while at the degenerate endpoint $u_R = 1$, $\n|_{\partial D_R\times(0,L)}\equiv\ehat_z$ implies $E_{\mathrm{OF}}\ge 0$ directly by Ericksen positivity and $\int_{\Omega_{\mathrm{cyl}}} N(\n)\,dV = 0$, yielding $(E_{\mathrm{OF}}+E_{\mathrm{anch}})/L \ge \pi R W$, which also matches~\eqref{eq:thm2a_weak}). Because $\mathcal{W}(t)^2 - K_{\min}^2 t^2 = K_{\min}K_3(1-t^2) \ge 0$ on $[0,1]$, we have $\mathcal{W}(t) \ge K_{\min} t$ on $[0,1]$, whence $2\int_{u_R}^1 \mathcal{W}(t)\,dt \ge K_{\min}(1-u_R^2)$ for every $u_R \in [0,1)$, while $\lim_{u_R\uparrow 1^-}\frac{2\int_{u_R}^1 \mathcal{W}(t)\,dt}{1-u_R^2} = \mathcal{W}(1) = K_{\min}$. Dividing by $1-u_R^2$ therefore establishes the exact infimum~\eqref{eq:thm2a_RWc}: $(RW)_c^{\mathrm{cal}} = K_{\min} + (K_{\min}-K_{24}) = 2K_{\min}-K_{24}$.
+
+\textbf{Step 2.2 (Colloidal particles: Part~(b)).}
+On $\Omega_{\mathrm{ext}} := \R^3\setminus\overline{\Omega_p}$, the outward normal on $\Sigma$ is $-\nuvec_\Sigma$. Because $\n \in C^0(\overline{\Omega_{\mathrm{ext}}}\setminus\{a_j\}; S^2)$ is continuous up to $\Sigma$ with $\n|_\Sigma = \nuvec_\Sigma$, the surface $\Sigma$ carries no boundary point-defect charge (for every sufficiently small collar $\Sigma_\varepsilon = \{\bv{x}\in\Omega_{\mathrm{ext}}:\dist(\bv{x},\Sigma)=\varepsilon\}$, $\deg(\n|_{\Sigma_\varepsilon}) = \deg(\nuvec_\Sigma)$). By the global Gauss--Bonnet theorem, $\deg(\nuvec_\Sigma) = \frac{1}{4\pi}\int_\Sigma K_\Sigma\,dS = \frac{1}{2}\chi(\Sigma) = 1 - g$, so integrating $\nabla\cdot\Dten_{\mathrm{top}}(\n) = 4\pi\sum_a d_a\delta_a$ yields $\sum_a d_a = -\deg(\nuvec_\Sigma) = g - 1$~\cite{Senyuk2013}. Because $\n|_\Sigma = \nuvec_\Sigma$, $(\n\cdot\nabla)\n \perp \nuvec_\Sigma$ on $\Sigma$, giving $\Vvec(\n)\cdot(-\nuvec_\Sigma) = \nabla_\Sigma\cdot\nuvec_\Sigma = 2H_\Sigma$. As in Step~1.4 the point defects contribute nothing to the integral of the divergence $N(\n)$, so it depends only on the boundary values, and $\int_{\Omega_{\mathrm{ext}}} N(\n)\,dV = 2\int_\Sigma H_\Sigma\,dS$. Since $f_0 \ge 0$, $E_{\mathrm{OF}} \ge K_{24}\int_\Sigma H_\Sigma\,dS$; shifting $K_{24}\to\lambda\in[0,2K_{\min}]$ and applying Theorem~\ref{thm:aniso_bcl}(c) yields~\eqref{eq:thm2b}. For a sphere $B_R$ with a single compensating $-1$ satellite hedgehog at distance $d > R$ (or whenever the open annulus $B_d\setminus\overline{B_R}$ contains no additional defects), every intermediate sphere $\partial B_r$ ($R < r < d$) encloses total defect charge $+1$ and carries flux $\int_{\partial B_r}\Dten_{\mathrm{top}}\cdot\hat{\bv{r}}\,dS = 4\pi$, so $\mathcal{L}_{\mathrm{ext}} \ge d - R$.
+
+\textbf{Step 2.3 (Defect cores: Part~(c)).}
+On the open matrix subset $\mathcal{U} := \{\Q\in\Szero : \lambda_1(\Q) > \lambda_2(\Q)\}$, the leading rank-1 spectral projection $P_1(\Q) := \bv{e}_1\otimes\bv{e}_1 = \frac{1}{2\pi i}\oint_{\Gamma(\Q)}(z\bv{I}-\Q)^{-1}\,dz$ is a smooth, globally single-valued matrix function independent of eigenvector sign choices. For a general $\Q\in W^{1,2}(\Omega;\Szero)$, the measurable gap set $\{\bv{x}\in\Omega : \lambda_1(\Q(\bv{x}))-\lambda_2(\Q(\bv{x})) > 0\}$ need not be open; composing $\Q$ with smooth spectral cutoffs supported in $\{\lambda_1-\lambda_2 \ge \delta/2\}$ (equal to $P_1(\Q)$ on $\{\lambda_1-\lambda_2 \ge \delta\}$) shows via the $W^{1,2}$ chain rule that the weak gradient $\nabla P_1$ is well-defined a.e.\ on every $\{\lambda_1-\lambda_2 \ge \delta\}$ ($\delta > 0$) and coincides a.e.\ with the directional derivative $DP_1(\Q)[\nabla\Q]$. Choosing a local orthonormal eigenbasis $\{\bv{e}_1,\bv{e}_2,\bv{e}_3\}$ of $\Q = \sum_{a=1}^3 \lambda_a\bv{e}_a\otimes\bv{e}_a$ (valid even if $\lambda_2 = \lambda_3 < \lambda_1$), differentiating $\Q\bv{e}_1 = \lambda_1\bv{e}_1$ along $x_k$ and dotting with $\bv{e}_a$ ($a=2,3$) gives $\bv{e}_a\cdot(\partial_k\Q)\bv{e}_1 = (\lambda_1-\lambda_a)(\bv{e}_a\cdot\partial_k\bv{e}_1)$, while $\partial_k P_1 = (\partial_k\bv{e}_1)\otimes\bv{e}_1 + \bv{e}_1\otimes(\partial_k\bv{e}_1)$ satisfies $|\partial_k P_1|^2 = 2|\partial_k\bv{e}_1|^2 = 2\big[(\bv{e}_2\cdot\partial_k\bv{e}_1)^2 + (\bv{e}_3\cdot\partial_k\bv{e}_1)^2\big]$ (since $\bv{e}_1\cdot\partial_k\bv{e}_1 = 0$). By symmetry of $\partial_k\Q$ and $\lambda_1-\lambda_3 \ge \lambda_1-\lambda_2 > 0$,
+\begin{align*}
+  |\partial_k\Q|^2 &\;\ge\; 2\big(\bv{e}_2\cdot(\partial_k\Q)\bv{e}_1\big)^2 + 2\big(\bv{e}_3\cdot(\partial_k\Q)\bv{e}_1\big)^2 \\
+  &\;\ge\; 2(\lambda_1-\lambda_2)^2\big[(\bv{e}_2\cdot\partial_k\bv{e}_1)^2 + (\bv{e}_3\cdot\partial_k\bv{e}_1)^2\big]
+  = (\lambda_1-\lambda_2)^2|\partial_k P_1|^2.
+\end{align*}
+Summing over $k=1,2,3$ proves~\eqref{eq:thm2c_pw} globally a.e.\ on $\{\lambda_1 > \lambda_2\}$. Under branch~(ii), the pointwise null-Lagrangian identity $\partial_i Q_{jk}\partial_j Q_{ik} - |\nabla\cdot\Q|^2 = \partial_i(Q_{jk}\partial_j Q_{ik} - Q_{ik}\partial_j Q_{jk})$ integrates to $\int_{\partial\Omega}\nu_i(Q_{jk}\partial_j Q_{ik} - Q_{ik}\partial_j Q_{jk})\,dS = 0$ (which vanishes identically for periodic boundary conditions, for constant Dirichlet data $\Q|_{\partial\Omega}=\Q_0$ since the $j=i$ normal component cancels leaving only tangential derivatives along $\partial\Omega$, or directly by hypothesis), yielding $\frac{L_2}{2}\int_\Omega|\nabla\cdot\Q|^2\,dV + \frac{L_3}{2}\int_\Omega\partial_i Q_{jk}\partial_j Q_{ik}\,dV = \frac{L_2+L_3}{2}\int_\Omega|\nabla\cdot\Q|^2\,dV \ge 0$. Splitting $\Omega = \Omega_\eta^{\mathrm{ext}} \sqcup \Omega_\eta^{\mathrm{core}}$, dropping $f_B - f_B(\Q_{\mathrm{eq}})\ge 0$ on $\Omega_\eta^{\mathrm{ext}}$ and gradient energy on $\Omega_\eta^{\mathrm{core}}$, yields~\eqref{eq:thm2c_glob}; compactness of $\mathcal{M}_{\mathrm{eq}}$ and coercivity of $f_B$ ensure $\beta(\eta) > 0$.
+\end{proof}
+
+\section{Proofs of Theorems~\ref{thm:freed_soliton} and~\ref{thm:ericksen_leslie}}\label{sec:proof_thm56}
+
+\begin{proof}[Proof of Theorem~\ref{thm:freed_soliton}]
+\textbf{Step 3.1 (The uniform state in a field: Part~(a)).}
+In the local frame of Step~1.1, $|\nabla\n|^2 = \frac{1}{2}S^2 + \frac{1}{2}T^2 + |\Delta|_F^2 + |\Bvec|^2$ and $w_{\mathrm{OF}} = \frac{2K_1-K_{24}}{4}S^2 + \frac{2K_2-K_{24}}{4}T^2 + \frac{K_{24}}{2}|\Delta|_F^2 + \frac{K_3}{2}|\Bvec|^2 \ge \frac{k_{\mathrm{pw}}}{2}|\nabla\n|^2$ pointwise without any boundary term.
+Under strong anchoring ($\n|_{\partial\Omega} = \ehat_z$), $\int_\Omega N(\n)\,dV = 0$ (Step~1.4), so replacing $K_{24}$ by $k_{\min} \le 2K_{\min}$ yields $E_{\mathrm{OF}}[\n] \ge \frac{k_{\min}}{2}\int_\Omega|\nabla\n|^2\,dV \ge \frac{k_{\min}}{2}\int_\Omega|\nabla n_x|^2\,dV \ge \frac{k_{\min}\lambda_1^D(\Omega)}{2}\int_\Omega n_x^2\,dV$. Thus $\mathcal{E}_{\mathrm{F}}[\n] \ge \frac{1}{2}(k_{\min}\lambda_1^D(\Omega)-\chi_a H^2)\int_\Omega n_x^2\,dV \ge 0$, with equality for $\chi_a H^2 < k_{\min}\lambda_1^D(\Omega)$ iff $n_x\equiv 0$ and $\nabla\n\equiv\bv{0}$, i.e., $\n\equiv\ehat_z$.
+Under weak Rapini--Papoular anchoring, $1-n_z^2 = n_x^2+n_y^2 \ge n_x^2$ on $\partial\Omega$, giving
+\begin{align*}
+  \mathcal{E}_{\mathrm{F}}[\n] &\;\ge\; \frac{k_{\mathrm{pw}}}{2}\int_\Omega |\nabla n_x|^2\,dV + \frac{W}{2}\int_{\partial\Omega} n_x^2\,dS - \frac{\chi_a H^2}{2}\int_\Omega n_x^2\,dV \\
+  &\;\ge\; \frac{1}{2}\!\left(k_{\mathrm{pw}}\lambda_1^R\!\left(\Omega; \frac{W}{k_{\mathrm{pw}}}\right) - \chi_a H^2\right)\int_\Omega n_x^2\,dV.
+\end{align*}
+For $\chi_a H^2 < k_{\mathrm{pw}}\lambda_1^R(\Omega; W/k_{\mathrm{pw}})$, equality requires $n_x\equiv 0$, $n_y|_{\partial\Omega}\equiv 0$, and $\nabla\n\equiv\bv{0}$, hence $\n\equiv\pm\ehat_z$. For equal constants ($K_1=K_2=K_3=K_{24}=K$) and any bounded Lipschitz domain $\Omega$, the trial family $\n_t := (\sin(t\phi_1), 0, \cos(t\phi_1))$ (with $\phi_1$ the corresponding first Dirichlet or Robin eigenfunction) yields $\mathcal{E}_{\mathrm{F}}[\n_t] = \frac{t^2}{2}(K\lambda_1 - \chi_a H^2)\|\phi_1\|_{L^2(\Omega)}^2 + O(t^4) < 0$ for small $t > 0$ whenever $\chi_a H^2 > K\lambda_1$, which proves that the bounds are sharp for equal constants on every domain (this gives $\lambda_1^D = \pi^2/d^2$ and $\lambda_1^R = 4\alpha^2/d^2$, $\alpha\tan\alpha = Wd/(2K)$, on a slab~\cite{FreederickszZolina1933,RapiniPapoular1969}); the comparison with the ball of equal volume for the bounds $k_{\min}\lambda_1^D(\Omega)$ and $k_{\mathrm{pw}}\lambda_1^R(\Omega; W/k_{\mathrm{pw}})$ follows immediately from Faber--Krahn and Bossel--Daners~\cite{Daners2006}.
+
+\textbf{Step 3.2 (Dilation of a soliton: Part~(b)).}
+Since $\n$ is constant outside a compact set (or decays as assumed), $\int_{\R^3} N(\n)\,dV = 0$ by Step~1.4 and drops out of $\Delta E[\n]$. For $\n_\lambda(\bv{x}) := \n(\lambda\bv{x})$ ($\lambda > 0$), changing variables $\bv{y} = \lambda\bv{x}$ yields $F(\lambda) := \Delta E[\n_\lambda] = \lambda^{-1}E_2 + \lambda^{-2}E_1 + \lambda^{-3}E_0$~\cite{Derrick1964}. Stationarity $F'(1) = 0$ gives $-E_2 - 2E_1 - 3E_0 = 0$, hence $E_2 + 3E_0 = -2E_1$ and $\Delta E[\n] = \frac{1}{2}(E_2 - E_0)$. The second variation is $F''(1) = 2E_2 + 6E_1 + 12E_0 = 3E_0 - E_2$, which is non-negative iff $E_2 \le 3E_0$ (equivalently $|E_1|\ge E_2$ and $\Delta E \le E_0$). At the degenerate boundary $E_2 = 3E_0 > 0$, $E_1 = -E_2$ and $F'(1) = F''(1) = 0$ while $F'''(1) = -6E_2 - 24E_1 - 60E_0 = -2E_2 < 0$, so $\lambda=1$ is an inflection point of $F$, and a strict local minimum requires $E_2 < 3E_0$. For $H = 0$ ($E_0 = 0$), $3E_0 - E_2 = -E_2 < 0$ for every non-constant finite-energy soliton. Finally, $\Delta E < 0 \iff E_2 < E_0 \implies |E_1| = \frac{1}{2}(E_2 + 3E_0) > 2E_2$.
+\end{proof}
+
+\begin{remark}[The ball is not always the worst domain]\label{rem:aniso_ball}
+By the inequalities of Faber--Krahn and Bossel--Daners, the ball minimizes the bounds $k_{\min}\lambda_1^D(\Omega)$ and $k_{\mathrm{pw}}\lambda_1^R(\Omega; W/k_{\mathrm{pw}})$, but in general not the exact threshold for unequal constants. For instance, with strong anchoring $\n|_{\partial\Omega}=\ehat_z$ ($\int_\Omega N(\n)\,dV=0$) and $K_1 = K_3 = M \gg 1$, $K_2 = K_{24} = 1$, integrating the divergence identity $\nabla\cdot((\bv{x}\cdot\n)n_x^2\n) = n_x^2(1 - \bv{x}\cdot\Bvec + (\bv{x}\cdot\n)S) - 2(\bv{x}\cdot\n)n_x B_x$ over the unit ball $B_1$ (where $n_x|_{\partial B_1}=0$ and $|\bv{x}|, |n_x|, |\bv{x}\cdot\n|\le 1$) yields
+\[
+  \int_{B_1} n_x^2\,dV \;\le\; \int_{B_1} |n_x|\big(|S| + 3|\Bvec|\big)\,dV \;\le\; \sqrt{10}\,\|n_x\|_{L^2(B_1)}\!\left(\int_{B_1}(S^2+|\Bvec|^2)\,dV\right)^{1/2},
+\]
+whence $E_{\mathrm{OF}}[\n; B_1] \ge \frac{M}{2}\int_{B_1}(S^2+|\Bvec|^2)\,dV \ge \frac{M}{20}\int_{B_1} n_x^2\,dV$ for every $\n\in W^{1,2}(B_1; S^2)$ with $\n|_{\partial B_1}=\ehat_z$, forcing the \emph{global nonlinear} threshold on $B_1$ to be at least $M/10$. By contrast, on an equal-volume rectangular box $(0,\ell_x)\times(0,\ell_y)\times(0,\ell_z)$ with $\ell_x = \ell_z = M^{1/6}|B_1|^{1/3}$ and $\ell_y = M^{-1/3}|B_1|^{1/3}$, linearizing $\n = (v_1, 0, 1) + O(v_1^2)$ with the pure $x$-tilt mode $v_1 = \sin(\pi x/\ell_x)\sin(\pi y/\ell_y)\sin(\pi z/\ell_z)$ yields a strictly negative second variation for every field $\chi_a H^2$ strictly above the Rayleigh quotient $\pi^2(M\ell_x^{-2} + \ell_y^{-2} + M\ell_z^{-2}) = 3\pi^2 |B_1|^{-2/3} M^{2/3} = O(M^{2/3}) \ll M/10$.
+\end{remark}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ericksen_leslie}]
+\textbf{Step 4.1 (The modes of the dissipation: Part~(a)).}
+In the local frame $\{\bv{e}_1,\bv{e}_2,\n\}$, $\tr\Dten = 0$ implies $D_{11}+D_{22} = -D_{33}$, so $D_{11}^2+D_{22}^2 = \frac{1}{2}(D_{11}-D_{22})^2 + \frac{1}{2}D_{33}^2$, $|\Dten|^2 = \frac{1}{2}(D_{11}-D_{22})^2 + 2D_{12}^2 + \frac{3}{2}D_{33}^2 + 2(d_1^2+d_2^2)$, and $|\Dten\n|^2 = d_1^2+d_2^2+D_{33}^2$. Using $\bv{h}_\perp = \gamma_1\bv{N} + \gamma_2\bv{d}_\perp$, completing the square gives $\gamma_1|\bv{N}|^2 + 2\gamma_2\bv{N}\cdot\bv{d}_\perp = \frac{1}{\gamma_1}|\bv{h}_\perp|^2 - \frac{\gamma_2^2}{\gamma_1}(d_1^2+d_2^2)$. Grouping the five mutually orthogonal strain modes $(D_{11}-D_{22}, D_{12}, D_{33}, d_1, d_2)$ yields~\eqref{eq:thm6a}. For~\eqref{eq:thm6a_bf}, Parodi's relation $\alpha_6 - \alpha_5 = \gamma_2$ gives $\eta_{M1}+\eta_{M2} = \frac{1}{2}(\gamma_1+2\alpha_4+\alpha_5+\alpha_6)$ and $\eta_{M2}-\eta_{M1} = -\gamma_2$, whence
+\[
+  4(\eta_{M1} - \eta_{\mathrm{bf}}) = \gamma_1 + 2\gamma_2 + \frac{\gamma_2^2}{\gamma_1} = \frac{(\gamma_1+\gamma_2)^2}{\gamma_1} = \frac{4\alpha_3^2}{\gamma_1},
+  \qquad
+  4(\eta_{M2} - \eta_{\mathrm{bf}}) = \frac{(\gamma_1-\gamma_2)^2}{\gamma_1} = \frac{4\alpha_2^2}{\gamma_1}.
+\]
+
+\textbf{Step 4.2 (Stationary active flow: Part~(b)).}
+The exact energy balance of the active Ericksen--Leslie system~\cite{Leslie1968,Stewart2004} is $\frac{d}{dt}(E_{\mathrm{kin}} + E_{\mathrm{OF}}) = -\int_\Omega \Phi_{\mathrm{EL}}\,dV + \int_\Omega \zeta\,D_{33}\,dV$, so in a statistically stationary state the average over space and time, for which we write $\langle\,\cdot\,\rangle$ in this step, gives $\langle\Phi_{\mathrm{EL}}\rangle = \langle\zeta D_{33}\rangle$. By~\eqref{eq:thm6a}, $\Phi_{\mathrm{EL}} \ge 3\eta_{\mathrm{ext}}D_{33}^2$, so Cauchy--Schwarz yields $\langle\Phi_{\mathrm{EL}}\rangle \le \frac{|\zeta|}{\sqrt{3\eta_{\mathrm{ext}}}}\sqrt{\langle\Phi_{\mathrm{EL}}\rangle} \implies \langle\Phi_{\mathrm{EL}}\rangle \le \frac{\zeta^2}{3\eta_{\mathrm{ext}}}$. For divergence-free $\uvec\in H_0^1(\Omega)^3$, $\int_\Omega |\nabla\times\uvec|^2\,dV = 2\int_\Omega|\Dten|^2\,dV$~\cite{Temam2001}. Writing $2|\Dten|^2 = 3D_{33}^2 + R_\perp$ with $R_\perp := (D_{11}-D_{22})^2 + 4D_{12}^2 + 4(d_1^2+d_2^2) \ge 0$,~\eqref{eq:thm6a} gives $\Phi_{\mathrm{EL}} \ge 3\eta_{\mathrm{ext}}D_{33}^2 + \eta_\perp R_\perp$, whence
+\[
+  \langle\mathcal{Z}\rangle = 3\langle D_{33}^2\rangle + \langle R_\perp\rangle \;\le\; \left\langle \frac{\zeta}{\eta_\perp}D_{33} - 3\!\left(\frac{\eta_{\mathrm{ext}}}{\eta_\perp} - 1\right)D_{33}^2 \right\rangle.
+\]
+If $\zeta = 0$, $\langle\Phi_{\mathrm{EL}}\rangle = 0$ immediately forces $D_{33} = 0$ and $R_\perp = 0$ a.e., so both bounds hold with the value $0$. For $\zeta \neq 0$: if $\eta_{\mathrm{ext}} \ge 2\eta_\perp$, completing the square pointwise in $D_{33}$ gives $\langle\mathcal{Z}\rangle \le \frac{\zeta^2}{12\eta_\perp(\eta_{\mathrm{ext}}-\eta_\perp)}$, achieved at $D_{33}^* = \frac{\zeta}{6(\eta_{\mathrm{ext}}-\eta_\perp)}$ where $R_\perp^* = \frac{\zeta^2(\eta_{\mathrm{ext}}-2\eta_\perp)}{12\eta_\perp(\eta_{\mathrm{ext}}-\eta_\perp)^2} \ge 0$. If $\eta_{\mathrm{ext}} < 2\eta_\perp$, positivity of $\langle R_\perp\rangle$ implies $a := \sqrt{\langle D_{33}^2\rangle} \le \frac{|\zeta|}{3\eta_{\mathrm{ext}}}$; on $[0, \frac{|\zeta|}{3\eta_{\mathrm{ext}}}]$, the quadratic $g(a) := \frac{|\zeta|}{\eta_\perp}a - 3(\frac{\eta_{\mathrm{ext}}}{\eta_\perp}-1)a^2$ satisfies both $g'(0) = \frac{|\zeta|}{\eta_\perp} > 0$ and $g'(\frac{|\zeta|}{3\eta_{\mathrm{ext}}}) = \frac{|\zeta|}{\eta_{\mathrm{ext}}}(2 - \frac{\eta_{\mathrm{ext}}}{\eta_\perp}) > 0$, so by linearity of $g'$ we have $g'(a) > 0$ throughout $[0, \frac{|\zeta|}{3\eta_{\mathrm{ext}}}]$ (covering both $\eta_\perp \le \eta_{\mathrm{ext}} < 2\eta_\perp$ and $0 < \eta_{\mathrm{ext}} < \eta_\perp$), whence its maximum occurs at $a = \frac{|\zeta|}{3\eta_{\mathrm{ext}}}$ ($R_\perp = 0$), yielding $\langle\mathcal{Z}\rangle \le \frac{\zeta^2}{3\eta_{\mathrm{ext}}^2}$.
+
+\textbf{Step 4.3 (Decay for weak activity: Part~(c)).}
+For equal constants, $\bv{h}_\perp = K(\Delta\n + |\nabla\n|^2\n)$. Setting $u := \n\cdot\ehat_z = \cos\theta \in [c_0, 1]$ with $u|_{\partial\Omega} = 1$, boundary maximality gives $\partial_\nu u \ge 0$ on $\partial\Omega$, hence $\int_\Omega (\bv{h}_\perp\cdot\ehat_z)\,dV = K\int_{\partial\Omega}\partial_\nu u\,dS + K\int_\Omega |\nabla\n|^2 u\,dV \ge K c_0\|\nabla\n\|_{L^2}^2$. Since $\bv{h}_\perp\cdot\n = 0$, $|\bv{h}_\perp\cdot\ehat_z| \le |\bv{h}_\perp|\sin\theta$, while $|\n-\ehat_z|^2 = 2(1-\cos\theta) \ge \sin^2\theta$ and Dirichlet Poincar\'e give $\|\sin\theta\|_{L^2} \le (\lambda_1^D(\Omega))^{-1/2}\|\nabla\n\|_{L^2}$. Cauchy--Schwarz yields $\|\bv{h}_\perp\|_{L^2} \ge K c_0\sqrt{\lambda_1^D(\Omega)}\|\nabla\n\|_{L^2} \ge K c_0\lambda_1^D(\Omega)\|\sin\theta\|_{L^2}$. Because $\uvec|_{\partial\Omega}=\bv{0}$, $\int_\Omega(\ehat_z\otimes\ehat_z):\Dten\,dV = 0$, so
+\[
+  \left|\int_\Omega \zeta(\n\otimes\n):\Dten\,dV\right| = \left|\int_\Omega \zeta(\n\otimes\n - \ehat_z\otimes\ehat_z):\Dten\,dV\right| \;\le\; |\zeta|\sqrt{2}\|\sin\theta\|_{L^2}\|\Dten\|_{L^2}.
+\]
+Combining this with $\int_\Omega\Phi_{\mathrm{EL}}\,dV \ge \frac{1}{\gamma_1}\|\bv{h}_\perp\|_{L^2}^2 + 2\eta_{\min}\|\Dten\|_{L^2}^2 \ge 2\sqrt{2\eta_{\min}/\gamma_1}\|\bv{h}_\perp\|_{L^2}\|\Dten\|_{L^2}$ yields $\frac{d}{dt}(E_{\mathrm{kin}}+E_{\mathrm{OF}}) \le (|\zeta| - \zeta_c(\Omega))\sqrt{2}\|\sin\theta\|_{L^2}\|\Dten\|_{L^2} \le 0$ for $|\zeta|\le\zeta_c(\Omega)$. When $|\zeta| = (1-\varepsilon)\zeta_c(\Omega)$, an $\varepsilon$-fraction of dissipation remains: $\frac{d}{dt}(E_{\mathrm{kin}}+E_{\mathrm{OF}}) \le -\varepsilon\big(\frac{1}{\gamma_1}\|\bv{h}_\perp\|_{L^2}^2 + 2\eta_{\min}\|\Dten\|_{L^2}^2\big) \le -\Lambda_\varepsilon(E_{\mathrm{kin}}+E_{\mathrm{OF}})$ via $2\|\Dten\|_{L^2}^2 \ge \frac{2\lambda_1^D(\Omega)}{\rho}E_{\mathrm{kin}}$ and $\|\bv{h}_\perp\|_{L^2}^2 \ge 2Kc_0^2\lambda_1^D(\Omega)E_{\mathrm{OF}}$.
+\end{proof}
+
+\section{Measured materials and computations}
+\label{sec:numerics}
+
+\subsection{Materials}
+\label{subsec:exp_tables}
+
+Tables~\ref{tab:elastic_benchmarks} and~\ref{tab:leslie_benchmarks} evaluate the bounds for published material constants. The elastic constants are those of the nematics 5CB, MBBA, E7 and PAA \cite{Bradshaw1985,deGennesProst1993,Stewart2004}, of the dimer CB7CB with its very small bend constant \cite{Babakhanova2017}, and of the chromonic liquid crystals DSCG and SSY with their very small twist constant \cite{Zhou2014,Zhou2012,Davidson2015}. The Leslie viscosities of MBBA and 5CB are taken from Stewart \cite[Table~4.1]{Stewart2004}, who compiled them from \cite{Kneppe1982,Chmielewski1986} and related measurements.
+
+The modulus $K_{\mathrm{eff}}$ depends on $K_1,K_2,K_3$ only. The saddle-splay constant $K_{24}$ is difficult to measure, and published values depend on the anchoring in the cavity and on the convention \cite{AllenderCrawfordDoane1991,CrawfordAllenderDoane1992,Polak1994}. For the measured materials in Table~\ref{tab:elastic_benchmarks} we therefore use $K_{24}=K_2$ as a common reference. For SSY, Davidson et~al.\ \cite{Davidson2015} report $K_{24}/K_2=55.0$ at $30\;\mathrm{wt\%}$ and $25^\circ\mathrm{C}$ in the normalization~\eqref{eq:OF_density}. This lies outside the range $0\le K_{24}\le2K_{\min}$ of our theorems, and for DSCG we know of no measured value, so for these two materials we evaluate only $K_{\mathrm{eff}}$.
+
+\begin{table}[!tp]
+\centering
+\caption{The bounds of Theorems~\ref{thm:aniso_bcl} to~\ref{thm:freed_soliton} for published elastic constants, and for one set of illustrative constants with $K_1<K_2$. All moduli in $\mathrm{pN}$; $K_{24}$ is expressed in the convention~\eqref{eq:OF_density} ($0 \le K_{24} \le 2K_{\min}$). Entries marked $^\dagger$ use the reference value $K_{24} = K_2$, on which $c_{\mathrm{cal}}$, $E_{\mathrm{cyl}}/L$, and $k_{\mathrm{pw}}$ depend. The column HKL is the coercive bound $4\pi\min(K_1,K_2,K_3)$ of Hardt, Kinderlehrer and Lin. ``Gain'' is $K_{\mathrm{eff}}/\min(K_1,K_2,K_3)$. The least energy is approached by a twisted tube if $K_2\le K_1$ and by a splayed tube if $K_1\le K_2$. $E_{\mathrm{cyl}}/L$ is the right-hand side of~\eqref{eq:thm2a}, which is exact for strong circular tangential anchoring ($K_2 \le K_1$) or strong homeotropic anchoring ($K_1 \le K_2$). The moduli of CB7CB are read from Fig.~9(a)--(b) of Babakhanova et~al.~\cite{Babakhanova2017} at $107.5^\circ\mathrm{C}$ (between $T_{N\text{--}N_{\mathrm{TB}}}\approx 101^\circ\mathrm{C}$ and $T_{N\text{--}I}\approx 114^\circ\mathrm{C}$, with a reading error of about $5\%$); DSCG ($16\;\mathrm{wt\%}$, $\phi=0.115$, $\Delta T=4.3\;\mathrm{K}$) and SSY ($29\;\mathrm{wt\%}$, $\phi=0.20$, $\Delta T=2\;\mathrm{K}$) constants are those of Table~1 of Zhou et~al.~\cite{Zhou2014}.}
+\label{tab:elastic_benchmarks}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lcccccccccc@{}}
+\toprule
+Material (state) & $(K_1, K_2, K_3)$ & $K_{\mathrm{eff}}$ & $4\pi K_{\mathrm{eff}}$ & HKL & Gain & Tube & $K_{24}$ & $c_{\mathrm{cal}}$ & $E_{\mathrm{cyl}}/L$ & $k_{\mathrm{pw}}$ \\
+\midrule
+5CB ($24^\circ\mathrm{C}$)~\cite{Bradshaw1985,Stewart2004} & $(6.2,\, 3.9,\, 8.20)$ & $5.112$ & $64.24$ & $49.01$ & $1.31\times$ & twist & $3.9^\dagger$ & $3.900^\dagger$ & $32.12^\dagger$ & $3.90^\dagger$ \\
+MBBA ($25^\circ\mathrm{C}$)~\cite{deGennesProst1993,Stewart2004} & $(6.0,\, 4.0,\, 7.50)$ & $5.015$ & $63.02$ & $50.27$ & $1.25\times$ & twist & $4.0^\dagger$ & $4.000^\dagger$ & $31.51^\dagger$ & $4.00^\dagger$ \\
+E7 ($20^\circ\mathrm{C}$)~\cite{Bradshaw1985,Stewart2004} & $(11.1,\, 5.9,\, 17.10)$ & $8.802$ & $110.60$ & $74.14$ & $1.49\times$ & twist & $5.9^\dagger$ & $5.900^\dagger$ & $55.30^\dagger$ & $5.90^\dagger$ \\
+PAA ($125^\circ\mathrm{C}$)~\cite{deGennesProst1993,Stewart2004} & $(4.5,\, 2.9,\, 9.50)$ & $4.553$ & $57.21$ & $36.44$ & $1.57\times$ & twist & $2.9^\dagger$ & $2.900^\dagger$ & $28.61^\dagger$ & $2.90^\dagger$ \\
+CB7CB ($107.5^\circ\mathrm{C}$)~\cite{Babakhanova2017} & $(6.6,\, 1.8,\, 0.64)$ & $1.341$ & $16.85$ & $8.04$ & $2.10\times$ & twist & $1.8^\dagger$ & $1.073^\dagger$ & $8.43^\dagger$ & $0.64^\dagger$ \\
+DSCG 16\,wt\%~\cite{Zhou2014} & $(10.2,\, 0.7,\, 24.90)$ & $3.319$ & $41.71$ & $8.80$ & $4.74\times$ & twist & --- & --- & --- & --- \\
+SSY 29\,wt\%~\cite{Zhou2012,Zhou2014,Davidson2015} & $(4.3,\, 0.7,\, 6.10)$ & $1.695$ & $21.31$ & $8.80$ & $2.42\times$ & twist & --- & --- & --- & --- \\
+\midrule
+illustrative constants & $(2.0,\, 5.0,\, 6.00)$ & $3.027$ & $38.03$ & $25.13$ & $1.51\times$ & splay & $2.0$ & $2.000$ & $19.02$ & $2.00$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!tp]
+\centering
+\caption{The viscosities of Theorem~\ref{thm:ericksen_leslie} (in $\mathrm{mPa\cdot s}$) for two published sets of Leslie viscosities that satisfy Parodi's relation, and for one illustrative set with $\alpha_3 > 0$. ``Gain'' is $\zeta^2/(3\eta_{\min}^2)$ divided by the bound for the enstrophy in~\eqref{eq:thm6b}. MBBA and 5CB belong to its first case, $\eta_{\mathrm{ext}} \ge 2\eta_\perp$, and the illustrative set to the second.}
+\label{tab:leslie_benchmarks}
+\scriptsize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+Material ($T$) & $(\alpha_1,\alpha_2,\alpha_3,\alpha_4,\alpha_5,\alpha_6)$ & $\gamma_1$ & $\eta_{M1}$ & $\eta_{M2}$ & $\eta_{M3}$ & $\eta_{\mathrm{bf}}$ & $\eta_{\mathrm{ext}}$ & $\eta_{\mathrm{ext}}/\eta_\perp$ & Gain \\
+\midrule
+MBBA ($25^\circ\mathrm{C}$)~\cite{Kneppe1982,Stewart2004} & $(-18.1,-110.4,-1.1,82.6,77.9,-33.6)$ & $109.3$ & $23.95$ & $135.45$ & $41.30$ & $23.94$ & $50.03$ & $2.090$ & $4.36\times$ \\
+5CB ($26^\circ\mathrm{C}$)~\cite{Chmielewski1986,Stewart2004} & $(-6.0,-81.2,-3.6,65.2,64.0,-20.8)$ & $77.6$ & $20.40$ & $105.20$ & $32.60$ & $20.23$ & $45.00$ & $2.224$ & $4.90\times$ \\
+\midrule
+illustrative set & $(-10.0,-70.0,+3.0,60.0,55.0,-12.0)$ & $73.0$ & $25.50$ & $92.50$ & $30.00$ & $25.38$ & $41.00$ & $1.616$ & $2.61\times$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Computations}
+\label{subsec:gpu_sims}
+
+The proofs use no computation. As a check of formulas and constants, we compared Theorems~\ref{thm:aniso_bcl}, \ref{thm:capillary_colloid}(a) and~\ref{thm:freed_soliton}(a) with numerical minimizations in three dimensions, and the pointwise statements of Theorems~\ref{thm:capillary_colloid}(c) and~\ref{thm:ericksen_leslie}(a),(b) with random tensors. Appendix~\ref{sec:details} describes the methods. Theorems~\ref{thm:capillary_colloid}(b), \ref{thm:freed_soliton}(b) and~\ref{thm:ericksen_leslie}(c) were not simulated. Figure~\ref{fig:colloid_ldg} illustrates Theorem~\ref{thm:capillary_colloid}, and Figure~\ref{fig:freed_active} Theorems~\ref{thm:freed_soliton}(b) and~\ref{thm:ericksen_leslie}(b).
+\begin{enumerate}[label=(\alph*)]
+  \item \emph{Capillaries.} Table~\ref{tab:capillaries} compares the least energies that we found on a grid with Theorem~\ref{thm:capillary_colloid}(a). The runs started from fields with large random variations along the axis, and these variations disappeared. In the six cases in which the theorem gives the minimum, the computed energies lie $0.01\%$ to $0.20\%$ below the exact value. This difference comes from the grid: for axisymmetric fields it decreases with the square of the mesh size, and on the finest mesh it is at most $1.3\cdot10^{-4}$. In 5CB with perpendicular anchoring, where $K_1>K_2$ and the lower bound is not known to be attained, the computed energy is $1.405$ times the bound.
+  \item \emph{Pairs of defects.} Figure~\ref{fig:gpu_3d}(a) shows how much twist the field between two defects contains. The fields of nearly least energy in the proof of Theorem~\ref{thm:aniso_bcl}(b) are twisted if $K_2<K_1$ and splayed if $K_1<K_2$, and the runs agree with this except on the finer grid for 5CB, where the state is mixed. These runs are only a qualitative illustration. The energies outside two cores of radius $0.15$ are $1.65$ to $2.59$ times $4\pi K_{\mathrm{eff}}L$, and they were not converged.
+  \item \emph{Uniform state in a field.} Figure~\ref{fig:gpu_3d}(b) shows the final tilt in a cube, a cylinder and an L-shaped cavity filled with 5CB, after a start with large tilts. In fields below the bound of Theorem~\ref{thm:freed_soliton}(a) the tilt decays in all nine runs. At $1.35$ times the bound for $H^2$ the uniform state is lost in all three.
+\end{enumerate}
+
+\begin{table}[!tbp]
+\centering
+\footnotesize
+\caption{Least energies per length of capillaries with strong anchoring, computed on a grid with $96\times96\times24$ points, for $K_{24}=0$. The lower bound is $2\pi K_{\mathrm{eff}}+\pi K_{\min}$ from Theorem~\ref{thm:capillary_colloid}(a). The last column says whether the theorem shows that it is attained.}
+\label{tab:capillaries}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Material & $(K_1,K_2,K_3)$ & anchoring & computed & lower bound & ratio & attained \\
+\midrule
+equal constants & $(1, 1, 1)$ & perpendicular & $9.420$ & $9.425$ & $0.9995$ & yes \\
+5CB & $(6.2, 3.9, 8.2)$ & circular & $44.342$ & $44.372$ & $0.9993$ & yes \\
+MBBA & $(6, 4, 7.5)$ & circular & $44.048$ & $44.076$ & $0.9994$ & yes \\
+CB7CB & $(6.6, 1.8, 0.64)$ & circular & $14.080$ & $14.081$ & $0.9999$ & yes \\
+model of DSCG & $(10, 1, 25)$ & circular & $28.180$ & $28.238$ & $0.9980$ & yes \\
+illustrative constants & $(2, 5, 6)$ & perpendicular & $25.289$ & $25.299$ & $0.9996$ & yes \\
+\midrule
+5CB & $(6.2, 3.9, 8.2)$ & perpendicular & $62.354$ & $44.372$ & $1.4053$ & not known \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!tbp]
+\centering
+\includegraphics[width=\textwidth]{fig4_computations.pdf}
+\caption{Computations in three dimensions. (a)~The share $\chi = \int T^2/\int(S^2+T^2)$ of twist in the region between two opposite defects, for eight runs on grids with $96^3$ or $128^3$ points. (b)~The final root-mean-square tilt $\|n_x\|_{\mathrm{rms}}$ in three cavities as a function of the field. The abscissa is $\chi_aH^2$ in units of the bound of Theorem~\ref{thm:freed_soliton}(a), computed with the first Robin eigenvalue of the discrete problem.}
+\label{fig:gpu_3d}
+\end{figure}
+
+\begin{figure}[!tbp]
+\centering
+\includegraphics[width=\textwidth]{fig2_capillaries_and_cores.pdf}
+\caption{Theorem~\ref{thm:capillary_colloid}. (a)~The lower bound $E_{\mathrm{cyl}}/L$ for strong anchoring, which is the energy of the escaped texture in the two cases of the theorem, and the threshold $(RW)_c^{\mathrm{cal}}$ for weak anchoring, as functions of $K_{24}$, for equal constants and for the constants of 5CB and CB7CB in Table~\ref{tab:elastic_benchmarks}. (b)~The ratio of the two sides of the inequality~\eqref{eq:thm2c_pw} for $2{,}489$ random biaxial tensors with random gradients and for $50$ uniaxial ones. No ratio lies below $1$. Of these points, $2{,}062$ and $48$ lie in the frame.}
+\label{fig:colloid_ldg}
+\end{figure}
+
+\begin{figure}[!tbp]
+\centering
+\includegraphics[width=\textwidth]{fig3_solitons_and_active_flow.pdf}
+\caption{(a)~Chiral solitons, Theorem~\ref{thm:freed_soliton}(b). Every stationary soliton lies on the black line. It is stable under dilation exactly to the right of $E_0/E_2=\frac13$, and to the right of $E_0/E_2=1$ it has less energy than the uniform state. (b)~The bound $\zeta^2/(3\eta_{\min}^2)$ for the enstrophy, which uses only the smallest viscosity, divided by the bound of Theorem~\ref{thm:ericksen_leslie}(b), for the viscosities in Table~\ref{tab:leslie_benchmarks}.}
+\label{fig:freed_active}
+\end{figure}
+
+\section{Limits and open questions}\label{sec:scope}
+\begin{enumerate}[leftmargin=1.8em]
+  \item \textbf{The radial hedgehog in a ball.} On $B_R$ with fixed radial boundary data $\n|_{\partial B_R} = \hat{\bv{r}}$, a shift of the saddle-splay constant to $\lambda = 2K_1$ shows that $\hat{\bv{r}}$ is a global minimizer for $K_1 \le K_2$ (compare the criterion of Cohen and Taylor~\cite{CohenTaylor1990} for weak stability), whereas H\'elein's instability sets in at $8(K_2 - K_1) + K_3 < 0$~\cite{Helein1987,KinderlehrerOu1992}. Recently, Bousquet and Lamy~\cite[Theorems~1.1 and~1.2]{BousquetLamy2026} proved that it is a minimizer slightly beyond $K_1 \le K_2$ among all $H^1$ competitors, and in a larger part of the range $K_2 < K_1 < K_2 + K_3/8$ among competitors that are singular only at the origin. Our calibration does not decide the rest of this range.
+  \item \textbf{Systems of more than two defects.} Theorem~\ref{thm:aniso_bcl}(a)--(b) uses a constant axis $\ehat$ and gives the exact energy $4\pi K_{\mathrm{eff}}(K_{\min},K_3)L$ of a single pair. For systems without a dipole moment ($\bv{P} = \sum_j d_j a_j = \bv{0}$), Theorem~\ref{thm:aniso_bcl}(c) gives the lower bound $4\pi\min(K_{\min},\sqrt{K_{\min}K_3})L_{\min}$. In~\cite[Remark~1, p.~423]{GiaquintaModicaSoucek1990}, Giaquinta, Modica, and Sou\v{c}ek state that the infimum of the energy for every system of defects equals $4\pi K_{\mathrm{eff}} L_{\min}$, sketching a proof by decomposing each fiber slice $\langle\R^3, \n, \bv{y}\rangle = \sum_h L_h(\bv{y})$ at $\bv{y}\in S^2$ into dipole segments and applying their dipole estimate to each $L_h(\bv{y})$. However, when $K_3 \neq K_{\min}$ the anisotropic fiber integrand
+\[
+  \Gamma(\bv{y}, \bv{v}) := \sqrt{K_{\min}^2(\bv{y}\cdot\bv{v})^2 + K_{\min}K_3\big(|\bv{v}|^2 - (\bv{y}\cdot\bv{v})^2\big)}
+\]
+depends on the orientation of $\bv{v}$ relative to $\bv{y}$, and the optimal pairing $P(\bv{y})$ in $\n^{-1}(\bv{y})$ can vary with $\bv{y} \in S^2$; consequently, the slicing step alone only bounds the energy from below by $\int_{S^2} \min_P \sum_{(i,j)\in P} \Gamma(\bv{y}, a_j - a_i)\,d\mathcal{H}^2(\bv{y})$. Whenever a single pairing $P$ is optimal for almost every $\bv{y}\in S^2$ (for example, a $+2$ charge paired with two $-1$ charges, well-separated orthogonal dipoles, or rectangles of sides $a > b$ satisfying $K_3/K_{\min} \ge (b/a)^2$ and $K_{\min}/K_3 \ge (b/a)^2$), this integral equals $4\pi K_{\mathrm{eff}} L_{\min}$ and the sketch has no gap. By contrast, when the optimal pairing switches across $\bv{y}\in S^2$, the fiberwise-minimum integral can be strictly smaller than $4\pi K_{\mathrm{eff}} L_{\min}$: for example, on a unit square of alternating $\pm 1$ charges ($L_{\min} = 2$), as $K_3\downarrow 0^+$ the fiberwise minimum integral equals $\int_{S^2}\min(|y_x|,|y_y|)\,d\mathcal{H}^2 / \int_{S^2}|y_x|\,d\mathcal{H}^2 = 2 - \sqrt{2} \approx 0.5858$ times $4\pi K_{\mathrm{eff}} L_{\min}$. This identifies a gap in the fiber-slicing proof sketch of Remark~1 without disproving the multi-defect infimum formula itself.
+  \item \textbf{Active flow.} The bounds in Theorem~\ref{thm:ericksen_leslie}(b) hold at all Reynolds and Ericksen numbers. Whether smooth flows with no-slip walls come close to them is open. Theorem~\ref{thm:ericksen_leslie}(c) is proved for equal elastic constants and inside the cone $\n\cdot\ehat_z \ge c_0 > 0$.
+\end{enumerate}
+
+We close with three open questions.
+
+\medskip
+\noindent\textbf{Open question 1 (more than two defects).}
+Let $K_3 \neq K_{\min}$, and let $\{(a_j, d_j)\}$ be a system of point defects in $\R^3$ with $\sum_j d_j = 0$ whose optimal pairing $P(\bv{y})$ varies with $\bv{y}\in S^2$, for example a square with alternating charges $\pm 1$ and $K_3 \ll K_{\min}$. Does the equality
+\[
+  \inf_{\n} E_{\mathrm{OF}}[\n] = 4\pi\,K_{\mathrm{eff}}(\min(K_1,K_2), K_3)\,L_{\min}(\{a_j, d_j\})
+\]
+stated in~\cite[Remark~1]{GiaquintaModicaSoucek1990} hold, or is the infimum strictly below $4\pi K_{\mathrm{eff}} L_{\min}$?
+
+\medskip
+\noindent\textbf{Open question 2 (the radial hedgehog).}
+Can a spatially varying nonlinear saddle-splay calibration (generalizing $h_*(\n\cdot\ehat)$ to radial fields $\ehat(\bv{x}) = \hat{\bv{r}}$) decide whether the radial hedgehog $\hat{\bv{r}}$ on $B_R$ is a global minimizer in the part of the range $K_2 < K_1 < K_2 + K_3/8$ that~\cite{BousquetLamy2026} leaves open?
+
+\medskip
+\medskip
+\noindent\textbf{Open question 3 (active flow with unequal constants).}
+Does Theorem~\ref{thm:ericksen_leslie}(c) extend to unequal constants $(K_1, K_2, K_3, K_{24})$, and to directors that turn over, without the hypothesis $\n\cdot\ehat_z \ge c_0 > 0$?
+
+\appendix
+\section{Details of the computations}
+\label{sec:details}
+
+All computations used double precision.
+
+\subsection*{Pairs of defects} Eight runs on Cartesian grids with $96^3$ and $128^3$ points in the box $[-1.8,1.8]^3$, with two defects at the distance $L=1.6$, a fixed core of radius $0.15$ around each defect, and $K_{24}=0$. The energy was minimized by $40$ steps of the Adam method and then by a quasi-Newton method (L-BFGS) with line search. The start was a mixture of splay and twist, with an azimuthal angle that grows from $0$ to $\pi/4$. During the minimization a small biharmonic term of the order of the squared mesh size was added to keep the defects apart. The reported energies do not contain this term and do not contain the cores. In the final states the degree is $1$ on all sampled slices between the cores. The shares of twist are $0.697$ (5CB), $0.664$ (MBBA), $0.976$ (CB7CB) and $0.943$ (a model of DSCG with the constants $(10,1,25)$) for $K_2<K_1$, $0.032$ for the illustrative constants $(2,5,6)$ with $K_1<K_2$, and $0.359$ for equal constants. On the finer grid they are $0.969$ for CB7CB and $0.627$ for 5CB. We call a state mixed if the share lies between $0.35$ and $0.65$. From $96^3$ to $128^3$ points the energies grow from $181.9$ to $235.7$ for 5CB and from $47.9$ to $57.9$ for CB7CB, because the number of iterations was fixed. So these energies are not converged, and we use them only as an illustration.
+
+\subsection*{Capillaries} Seven runs on cylindrical grids with $96\times96\times24$ points, with $K_{24}=0$, periodic along the axis, from large random perturbations that depend on the angle and on $z$. The root mean square of the remaining variation along $z$ lies between $1.3\cdot10^{-4}$ and $3.8\cdot10^{-3}$. To separate the error of the grid, we minimized axisymmetric fields with the same difference scheme on grids with $(N_r,N_\phi) = (48,48)$, $(96,96)$, $(192,192)$ and $(384,384)$ points for the six materials of Table~\ref{tab:capillaries}. In all $18$ doublings the observed order of convergence lies between $1.996$ and $2.000$, and the relative errors on the finest grid lie between $2.18\cdot10^{-5}$ and $1.30\cdot10^{-4}$. On $(96,96)$ points the axisymmetric energies agree with those in three dimensions, for example $44.342022$ and $44.342031$ for 5CB. The largest difference is $14.0758$ against $14.0796$ for CB7CB, the run with the largest remaining variation along $z$.
+
+\subsection*{Uniform state in a field} Twelve runs for 5CB with $K_{24}=3.9\;\mathrm{pN}$ and $W=8.0$ in a cube, a cylinder and an L-shaped cavity, which consist of cubic cells of a grid with $48^3$ points. The energy was discretized as a coercive Dirichlet energy with the constant $k_{\mathrm{pw}}=3.9$ on the edges, a non-negative remainder in the cells, and the anchoring energy on the outer faces. The first Robin eigenvalues of the discrete problems are $9.447$, $11.945$ and $12.097$; the exact value for the unit cube is $9.047$. All runs started with large tilts, $|n_x|\approx0.75$. For $0.50$, $0.90$ and $0.98$ times the bound for $H^2$, the final root-mean-square tilts lie between $1.3\cdot10^{-6}$ and $1.46\cdot10^{-3}$ and the final energies are not negative. The slowest case is the L-shaped cavity at $0.98$. At $1.35$ times the bound the final tilts lie between $0.761$ and $0.837$ and the energies between $-1.793$ and $-1.325$.
+
+\subsection*{Dissipation} The identity~\eqref{eq:thm6a} was checked for $60{,}000$ random strain rates and directors, $20{,}000$ for each row of Table~\ref{tab:leslie_benchmarks}, with a largest error of $1.82\cdot10^{-12}$. The bounds~\eqref{eq:thm6b} were checked for the $29{,}986$ of these tensors with $D_{33}>0$, after scaling them so that $\Phi_{\mathrm{EL}} = \zeta D_{33}$, and explicit strain rates attain the bounds in all three rows. In addition, we simulated a simpler model that Theorem~\ref{thm:ericksen_leslie} does not cover, a periodic active flow with one viscosity $\eta$, coupled to the tensor field $\Q$ of Beris and Edwards \cite{BerisEdwards1994}, for eight activities $\zeta\in[-8,8]$ on $64^3$ points and over $250$ time steps. In this model the viscous dissipation is at most $\frac{\zeta^2}{2\eta}\langle|\Q|^2\rangle$, by the same argument. In all $2{,}000$ saved states it was at most $0.034$ times this bound, so the bound is far from being attained there.
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+
+\begin{thebibliography}{99}
+\small
+
+\bibitem{Frank1958} F.~C.~Frank, \emph{{I}. {L}iquid crystals. {O}n the theory of liquid crystals}, Discussions of the Faraday Society \textbf{25} (1958), 19--28. \href{https://doi.org/10.1039/DF9582500019}{doi:10.1039/DF9582500019}.
+
+\bibitem{Ericksen1966} J.~L.~Ericksen, \emph{Inequalities in liquid crystal theory}, The Physics of Fluids \textbf{9} (1966), 1205--1207. \href{https://doi.org/10.1063/1.1761821}{doi:10.1063/1.1761821}.
+
+\bibitem{Selinger2018} Jonathan V.~Selinger, \emph{Interpretation of saddle-splay and the {Oseen--Frank} free energy in liquid crystals}, Liquid Crystals Reviews \textbf{6} (2018), 129--142. \href{https://doi.org/10.1080/21680396.2019.1581103}{doi:10.1080/21680396.2019.1581103}.
+
+\bibitem{deGennesProst1993} P.~G.~de Gennes and J.~Prost, \emph{The Physics of Liquid Crystals}, 2nd edition, Oxford University Press, Oxford, 1993. \href{https://doi.org/10.1093/oso/9780198520245.001.0001}{doi:10.1093/oso/9780198520245.001.0001}.
+
+\bibitem{Stewart2004} Iain W.~Stewart, \emph{The Static and Dynamic Continuum Theory of Liquid Crystals: A Mathematical Introduction}, Taylor \& Francis, London, 2004. \href{https://doi.org/10.1201/9781315272580}{doi:10.1201/9781315272580}.
+
+\bibitem{Ball2017} John M.~Ball, \emph{Mathematics and liquid crystals}, Molecular Crystals and Liquid Crystals \textbf{647} (2017), 1--27. \href{https://doi.org/10.1080/15421406.2017.1289425}{doi:10.1080/15421406.2017.1289425}.
+
+\bibitem{BrezisCoronLieb1986} Ha{\"i}m~Brezis, Jean-Michel~Coron, and Elliott H.~Lieb, \emph{Harmonic maps with defects}, Communications in Mathematical Physics \textbf{107} (1986), 649--705. \href{https://doi.org/10.1007/BF01205490}{doi:10.1007/BF01205490}.
+
+\bibitem{GiaquintaModicaSoucek1990} Mariano~Giaquinta, Giuseppe~Modica, and Ji{\v{r}}{\'i}~Sou{\v{c}}ek, \emph{Liquid crystals: relaxed energies, dipoles, singular lines and singular points}, Annali della Scuola Normale Superiore di Pisa - Classe di Scienze \textbf{17} (1990), 415--437.
+
+\bibitem{Hong2007} Min-Chun~Hong, \emph{Existence of infinitely many equilibrium configurations of a liquid crystal system prescribing the same nonconstant boundary value}, Pacific Journal of Mathematics \textbf{232} (2007), 177--206. \href{https://doi.org/10.2140/pjm.2007.232.177}{doi:10.2140/pjm.2007.232.177}.
+
+\bibitem{CladisKleman1972} P.~E.~Cladis and M.~Kl{\'e}man, \emph{Non-singular disclinations of strength {$S = +1$} in nematics}, Journal de Physique \textbf{33} (1972), 591--598. \href{https://doi.org/10.1051/jphys:01972003305-6059100}{doi:10.1051/jphys:01972003305-6059100}.
+
+\bibitem{Meyer1973} Robert B.~Meyer, \emph{On the existence of even indexed disclinations in nematic liquid crystals}, Philosophical Magazine \textbf{27} (1973), 405--424. \href{https://doi.org/10.1080/14786437308227417}{doi:10.1080/14786437308227417}.
+
+\bibitem{IgnatRus2024} Radu~Ignat and Mircea~Rus, \emph{Vortex sheet solutions for the {Ginzburg--Landau} system in cylinders: symmetry and global minimality}, Calculus of Variations and Partial Differential Equations \textbf{63} (2024), article 34. \href{https://doi.org/10.1007/s00526-023-02628-x}{doi:10.1007/s00526-023-02628-x}.
+
+\bibitem{FreederickszZolina1933} V.~Fr{\'e}edericksz and V.~Zolina, \emph{Forces causing the orientation of an anisotropic liquid}, Transactions of the Faraday Society \textbf{29} (1933), 919--930. \href{https://doi.org/10.1039/TF9332900919}{doi:10.1039/TF9332900919}.
+
+\bibitem{RapiniPapoular1969} A.~Rapini and M.~Papoular, \emph{Distorsion d'une lamelle n{\'e}matique sous champ magn{\'e}tique: conditions d'ancrage aux parois}, Journal de Physique Colloques \textbf{30} (1969), C4-54--C4-56. \href{https://doi.org/10.1051/jphyscol:1969413}{doi:10.1051/jphyscol:1969413}.
+
+\bibitem{WangZhangZhang2013} Wei~Wang, Pingwen~Zhang, and Zhifei~Zhang, \emph{Well-posedness of the {Ericksen--Leslie} system}, Archive for Rational Mechanics and Analysis \textbf{210} (2013), 837--855. \href{https://doi.org/10.1007/s00205-013-0659-z}{doi:10.1007/s00205-013-0659-z}.
+
+\bibitem{Zhou2014} Shuang~Zhou, Kamal~Neupane, Yu.~A.~Nastishin, Alan R.~Baldwin, Sergij V.~Shiyanovskii, Oleg D.~Lavrentovich, and Samuel~Sprunt, \emph{Elasticity, viscosity, and orientational fluctuations of a lyotropic chromonic nematic liquid crystal disodium cromoglycate}, Soft Matter \textbf{10} (2014), 6571--6581. \href{https://doi.org/10.1039/c4sm00772g}{doi:10.1039/c4sm00772g}.
+
+\bibitem{Adlem2013} K.~Adlem, M.~{\v{C}}opi{\v{c}}, G.~R.~Luckhurst, A.~Mertelj, O.~Parri, R.~M.~Richardson, B.~D.~Snow, B.~A.~Timimi, R.~P.~Tuffin, and D.~Wilkes, \emph{Chemically induced twist-bend nematic liquid crystals, liquid crystal dimers, and negative elastic constants}, Physical Review E \textbf{88} (2013), 022503. \href{https://doi.org/10.1103/PhysRevE.88.022503}{doi:10.1103/PhysRevE.88.022503}.
+
+\bibitem{Borshch2013} V.~Borshch, Y.-K.~Kim, J.~Xiang, M.~Gao, A.~J{\'a}kli, V.~P.~Panov, J.~K.~Vij, C.~T.~Imrie, M.~G.~Tamba, G.~H.~Mehl, and O.~D.~Lavrentovich, \emph{Nematic twist-bend phase with nanoscale modulation of molecular orientation}, Nature Communications \textbf{4} (2013), 2635. \href{https://doi.org/10.1038/ncomms3635}{doi:10.1038/ncomms3635}.
+
+\bibitem{Babakhanova2017} Greta~Babakhanova, Zahra~Parsouzi, Sathyanarayana~Paladugu, Hao~Wang, Yu.~A.~Nastishin, S.~V.~Shiyanovskii, S.~Sprunt, and O.~D.~Lavrentovich, \emph{Elastic and viscous properties of the nematic dimer {CB7CB}}, Physical Review E \textbf{96} (2017), 062704. \href{https://doi.org/10.1103/PhysRevE.96.062704}{doi:10.1103/PhysRevE.96.062704}.
+
+\bibitem{HardtKinderlehrerLin1986} Robert~Hardt, David~Kinderlehrer, and Fang-Hua~Lin, \emph{Existence and partial regularity of static liquid crystal configurations}, Communications in Mathematical Physics \textbf{105} (1986), 547--570. \href{https://doi.org/10.1007/BF01238933}{doi:10.1007/BF01238933}.
+
+\bibitem{MajumdarZarnescu2010} Apala~Majumdar and Arghir~Zarnescu, \emph{{Landau--de Gennes} theory of nematic liquid crystals: the {Oseen--Frank} limit and beyond}, Archive for Rational Mechanics and Analysis \textbf{196} (2010), 227--280. \href{https://doi.org/10.1007/s00205-009-0249-2}{doi:10.1007/s00205-009-0249-2}.
+
+\bibitem{TaiAckermanSmalyukh2018} Jung-Shen B.~Tai, Paul J.~Ackerman, and Ivan I.~Smalyukh, \emph{Topological transformations of {Hopf} solitons in chiral ferromagnets and liquid crystals}, Proceedings of the National Academy of Sciences \textbf{115} (2018), 921--926. \href{https://doi.org/10.1073/pnas.1716887115}{doi:10.1073/pnas.1716887115}.
+
+\bibitem{BousquetLamy2026} Pierre~Bousquet and Xavier~Lamy, \emph{On the minimality of the radial singularity in nematic liquid crystals}, preprint, 2026. \href{https://arxiv.org/abs/2609.36972}{arXiv:2609.36972}.
+
+\bibitem{Doostmohammadi2018} Amin~Doostmohammadi, Jordi~Ign{\'e}s-Mullol, Julia M.~Yeomans, and Francesc~Sagu{\'e}s, \emph{Active nematics}, Nature Communications \textbf{9} (2018), 3246. \href{https://doi.org/10.1038/s41467-018-05666-8}{doi:10.1038/s41467-018-05666-8}.
+
+\bibitem{Alert2022} Ricard~Alert, Jaume~Casademunt, and Jean-Fran{\c{c}}ois~Joanny, \emph{Active turbulence}, Annual Review of Condensed Matter Physics \textbf{13} (2022), 143--170. \href{https://doi.org/10.1146/annurev-conmatphys-082321-035957}{doi:10.1146/annurev-conmatphys-082321-035957}.
+
+\bibitem{VoituriezJoannyProst2005} R.~Voituriez, J.~F.~Joanny, and J.~Prost, \emph{Spontaneous flow transition in active polar gels}, Europhysics Letters \textbf{70} (2005), 404--410. \href{https://doi.org/10.1209/epl/i2004-10501-2}{doi:10.1209/epl/i2004-10501-2}.
+
+\bibitem{CrawfordAllenderDoane1992} G.~P.~Crawford, D.~W.~Allender, and J.~W.~Doane, \emph{Surface elastic and molecular-anchoring properties of nematic liquid crystals confined to cylindrical cavities}, Physical Review A \textbf{45} (1992), 8693--8708. \href{https://doi.org/10.1103/PhysRevA.45.8693}{doi:10.1103/PhysRevA.45.8693}.
+
+\bibitem{Daners2006} Daniel~Daners, \emph{A {Faber--Krahn} inequality for {Robin} problems in any space dimension}, Mathematische Annalen \textbf{335} (2006), 767--785. \href{https://doi.org/10.1007/s00208-006-0753-8}{doi:10.1007/s00208-006-0753-8}.
+
+\bibitem{Leslie1968} F.~M.~Leslie, \emph{Some constitutive equations for liquid crystals}, Archive for Rational Mechanics and Analysis \textbf{28} (1968), 265--283. \href{https://doi.org/10.1007/BF00251810}{doi:10.1007/BF00251810}.
+
+\bibitem{Parodi1970} O.~Parodi, \emph{Stress tensor for a nematic liquid crystal}, Journal de Physique \textbf{31} (1970), 581--584. \href{https://doi.org/10.1051/jphys:01970003107058100}{doi:10.1051/jphys:01970003107058100}.
+
+\bibitem{Bethuel1991} Fabrice~Bethuel, \emph{The approximation problem for {Sobolev} maps between two manifolds}, Acta Mathematica \textbf{167} (1991), 153--206. \href{https://doi.org/10.1007/BF02392449}{doi:10.1007/BF02392449}.
+
+\bibitem{Senyuk2013} Bohdan~Senyuk, Qingkun~Liu, Sailing~He, Randall D.~Kamien, Robert B.~Kusner, Tom C.~Lubensky, and Ivan I.~Smalyukh, \emph{Topological colloids}, Nature \textbf{493} (2013), 200--205. \href{https://doi.org/10.1038/nature11710}{doi:10.1038/nature11710}.
+
+\bibitem{Derrick1964} G.~H.~Derrick, \emph{Comments on nonlinear wave equations as models for elementary particles}, Journal of Mathematical Physics \textbf{5} (1964), 1252--1254. \href{https://doi.org/10.1063/1.1704233}{doi:10.1063/1.1704233}.
+
+\bibitem{Temam2001} Roger~Temam, \emph{Navier--Stokes Equations: Theory and Numerical Analysis}, AMS Chelsea Publishing, Providence, RI, 2001.
+
+\bibitem{Bradshaw1985} M.~J.~Bradshaw, E.~P.~Raynes, J.~D.~Bunning, and T.~E.~Faber, \emph{The {Frank} constants of some nematic liquid crystals}, Journal de Physique \textbf{46} (1985), 1513--1520. \href{https://doi.org/10.1051/jphys:019850046090151300}{doi:10.1051/jphys:019850046090151300}.
+
+\bibitem{Zhou2012} Shuang~Zhou, Yu.~A.~Nastishin, M.~M.~Omelchenko, L.~Tortora, V.~G.~Nazarenko, O.~P.~Boiko, T.~Ostapenko, T.~Hu, C.~C.~Almasan, S.~N.~Sprunt, J.~T.~Gleeson, and O.~D.~Lavrentovich, \emph{Elasticity of lyotropic chromonic liquid crystals probed by director reorientation in a magnetic field}, Physical Review Letters \textbf{109} (2012), 037801. \href{https://doi.org/10.1103/PhysRevLett.109.037801}{doi:10.1103/PhysRevLett.109.037801}.
+
+\bibitem{Davidson2015} Zoey S.~Davidson, Louis~Kang, Joonwoo~Jeong, Tim~Still, Peter J.~Collings, Tom C.~Lubensky, and A.~G.~Yodh, \emph{Chiral structures and defects of lyotropic chromonic liquid crystals induced by saddle-splay elasticity}, Physical Review E \textbf{91} (2015), 050501. \href{https://doi.org/10.1103/PhysRevE.91.050501}{doi:10.1103/PhysRevE.91.050501}.
+
+\bibitem{Kneppe1982} H.~Kneppe, F.~Schneider, and N.~K.~Sharma, \emph{Rotational viscosity $\gamma_1$ of nematic liquid crystals}, The Journal of Chemical Physics \textbf{77} (1982), 3203--3208. \href{https://doi.org/10.1063/1.444195}{doi:10.1063/1.444195}.
+
+\bibitem{Chmielewski1986} A.~G.~Chmielewski, \emph{Viscosity coefficients of some nematic liquid crystals}, Molecular Crystals and Liquid Crystals \textbf{132} (1986), 339--352. \href{https://doi.org/10.1080/00268948608079552}{doi:10.1080/00268948608079552}.
+
+\bibitem{AllenderCrawfordDoane1991} D.~W.~Allender, G.~P.~Crawford, and J.~W.~Doane, \emph{Determination of the liquid-crystal surface elastic constant {$K_{24}$}}, Physical Review Letters \textbf{67} (1991), 1442--1445. \href{https://doi.org/10.1103/PhysRevLett.67.1442}{doi:10.1103/PhysRevLett.67.1442}.
+
+\bibitem{Polak1994} R.~D.~Polak, G.~P.~Crawford, B.~C.~Kostival, J.~W.~Doane, and S.~{\v{Z}}umer, \emph{Optical determination of the saddle-splay elastic constant {$K_{24}$} in nematic liquid crystals}, Physical Review E \textbf{49} (1994), R978--R981. \href{https://doi.org/10.1103/PhysRevE.49.R978}{doi:10.1103/PhysRevE.49.R978}.
+
+\bibitem{CohenTaylor1990} Robert~Cohen and Michael~Taylor, \emph{Weak stability of the map $x/|x|$ for liquid crystal functionals}, Communications in Partial Differential Equations \textbf{15} (1990), 675--692. \href{https://doi.org/10.1080/03605309908820703}{doi:10.1080/03605309908820703}.
+
+\bibitem{Helein1987} Fr{\'e}d{\'e}ric~H{\'e}lein, \emph{Minima de la fonctionnelle {\'e}nergie libre des cristaux liquides}, Comptes Rendus de l'Acad{\'e}mie des Sciences, S{\'e}rie I: Math{\'e}matique \textbf{305} (1987), 565--568.
+
+\bibitem{KinderlehrerOu1992} David~Kinderlehrer and Biao~Ou, \emph{Second variation of liquid crystal energy at $x/|x|$}, Proceedings of the Royal Society of London. Series A \textbf{437} (1992), 475--487. \href{https://doi.org/10.1098/rspa.1992.0074}{doi:10.1098/rspa.1992.0074}.
+
+\bibitem{BerisEdwards1994} Antony N.~Beris and Brian J.~Edwards, \emph{Thermodynamics of Flowing Systems: With Internal Microstructure}, Oxford University Press, New York, 1994. \href{https://doi.org/10.1093/oso/9780195076943.001.0001}{doi:10.1093/oso/9780195076943.001.0001}.
+
+\end{thebibliography}
+
+\end{document}
