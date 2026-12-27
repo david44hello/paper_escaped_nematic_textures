@@ -15,8 +15,9 @@ open scoped Real Topology
 namespace Nematic.Cylinder
 open RelativeDegree
 
-/-- Scalar composition on the disk, including the trace. The functions
-in a chain are only prescribed on the essential range of the argument. -/
+/-- Scalar composition on the disk, including the trace. The outer function
+has a derivative at every point of `[-1,1]`, continuous on that interval.
+This includes the ordinary derivative at each endpoint. -/
 def DiskChain (R : ℝ) : Prop :=
   ∀ (u x y : Plane → ℝ) (a : RelativeDegree.Circle → ℝ), H1 R u x y a →
     (∀ᵐ q ∂area R, u q ∈ Icc (-1:ℝ) 1) → (∀ᵐ p ∂arc, a p ∈ Icc (-1:ℝ) 1) →
