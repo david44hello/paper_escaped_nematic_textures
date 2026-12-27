@@ -1,0 +1,11 @@
+The files in lean/Nematic/FK/ and the five HubbardCoexistence definitions
+in lean/RegistryChallenge.lean (Space, IsTest, dirichletEnergy, l2Mass
+and dirichletEig) are adapted from the Lean formalization in
+https://github.com/david44hello/paper_doped-hubbard-magnetic-coexistence-hole-binding/tree/fd607122e7ad9b922eb841a0b70ec6e16c3f2d47/lean/HubbardCoexistence
+
+Copyright (C) Dave Goel 2026–now. These extracts retain their Apache-2.0 grant.
+See third_party/Apache-2.0.txt for the full text.
+
+The adaptation extracts the first Dirichlet eigenvalue comparison with a ball
+and its dependencies, omits unrelated declarations, and changes module paths
+and imports for the present package.

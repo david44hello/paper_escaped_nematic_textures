@@ -15,18 +15,27 @@ The elastic energy of a nematic liquid crystal has different constants for splay
 - `paper/escaped_nematic_textures_and_calibrations_v1.pdf`: the paper (v1, 23 pages).
 - `paper/escaped_nematic_textures_and_calibrations_v1.tex`: its LaTeX source.
 - `paper/fig1_dipole_calibration.pdf, paper/fig4_computations.pdf, paper/fig2_capillaries_and_cores.pdf, paper/fig3_solitons_and_active_flow.pdf`: the figures.
+- `lean/`: Lean 4 formalization of the paper's results (see [`lean/README.md`](lean/README.md)).
+- `LICENSE`, `NOTICE`, `third_party/Apache-2.0.txt`: licensing terms and notices.
 - `SHA256SUMS`: checksums of the files.
+
+## Lean 4 Verification
+
+Lean 4 source: https://github.com/david44hello/paper_escaped_nematic_textures/tree/main/lean (checked with `lake comparator` and `nanoda 0.4.32`). All 4 main theorems (Theorems 1–4, all 11 lettered parts, and Remark 1) are covered across 43 compared statements in `lean/RegistryChallenge.lean`: 25 proved directly and 18 proved given explicit typed inputs passed as theorem inputs that are not formalized in Lean (classical smooth density and degree theorems of Schoen–Uhlenbeck, Brezis–Nirenberg, Brezis–Coron–Lieb, and Brewster–Mitrea–Mitrea–Mitrea; classical exterior Green, Gauss divergence, Gauss–Bonnet, Lipschitz Sobolev chain rule, and Dirichlet Poincaré identities; Daners' Robin eigenvalue bound; and standard Ericksen–Leslie constitutive energy, momentum, and transport balances). No declared axioms beyond Lean's standard foundations and no own-paper steps are assumed. Experimental measurements, numerical simulations, plots, and unformalized tables are outside the Lean comparison; see [`lean/README.md`](lean/README.md) and [`lean/WHAT_TO_READ.md`](lean/WHAT_TO_READ.md) for the exact theorem table, hypotheses, and reproduction instructions.
 
 ## License
 
 - The paper (`paper/`): Copyright (C) Dave Goel 2026–now. All rights reserved.
+- The Lean 4 files and the documentation of this repository: Copyright (C) Dave Goel 2026–now. All rights reserved.
+- Earlier public files and adapted portions listed by path or revision in `NOTICE` retain their original Apache-2.0 terms (see `NOTICE` and `third_party/Apache-2.0.txt`).
 
 <!-- TIMESTAMP_PROOFS_START -->
 ## Cryptographic Timestamp Proofs
 
 Independent RFC 3161 and OpenTimestamps (Bitcoin blockchain) cryptographic timestamp proofs for each public release:
 
-- **`v1`** — [`timestamps/v1/TIMESTAMP_PROOF.md`](timestamps/v1/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v1/SHA256SUMS.txt`](timestamps/v1/SHA256SUMS.txt) (3 files: PDF, TeX source, source archive) | RFC 3161 (DigiCert): `2026-12-26 21:30:22 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #981746** (`2026-12-26 22:34:42 UTC`)
+- **`v1-lean`** — [`timestamps/v1-lean/TIMESTAMP_PROOF.md`](https://github.com/david44hello/paper_escaped_nematic_textures/blob/main/timestamps/v1-lean/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v1-lean/SHA256SUMS.txt`](https://github.com/david44hello/paper_escaped_nematic_textures/blob/main/timestamps/v1-lean/SHA256SUMS.txt) (276 files: lean/) | RFC 3161 (DigiCert): `2026-12-27 20:17:32 UTC` (verified) | Bitcoin (OpenTimestamps): Pending Bitcoin confirmation (submitted `2026-12-27 20:17 UTC`)
+- **`v1`** — [`timestamps/v1/TIMESTAMP_PROOF.md`](https://github.com/david44hello/paper_escaped_nematic_textures/blob/main/timestamps/v1/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v1/SHA256SUMS.txt`](https://github.com/david44hello/paper_escaped_nematic_textures/blob/main/timestamps/v1/SHA256SUMS.txt) (3 files: PDF, TeX source, source archive) | RFC 3161 (DigiCert): `2026-12-26 21:30:22 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #981746** (`2026-12-26 22:34:42 UTC`)
 
 Each proof certifies its own signed `timestamps/<version>/SHA256SUMS.txt` manifest (distinct from any repository root `SHA256SUMS` file), listing the exact files covered by that release timestamp.
 
