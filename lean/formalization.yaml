@@ -1,0 +1,203 @@
+version: v0.4
+project:
+  name: "The nematic dipole infimum and capillary escape using approximation and degree on the sphere"
+  description: >-
+    For positive splay, twist and bend moduli s, t, k set m = min(s,t). The effective constant is the
+    integral of sqrt(m (k + (m-k) u^2)) from zero to one. Write G for the director gradient. The Oseen-Frank
+    density is half the sum of s times squared splay, t times squared twist, k times squared bend and q
+    times (trace(G^2) - trace(G)^2). Fix any real saddle-splay coefficient q and distinct sites p and n with
+    indices +1 and -1 respectively. Consider directors smooth away from these sites, with finite Dirichlet
+    integral and a prescribed unit value outside a compact set. Pair.opposite_charges gives their energy
+    infimum as 4 pi times the effective constant times the distance, independently of q.
+    Pair.recovery_profiles constructs such fields in arbitrarily thin tubes, with arbitrarily small total
+    error and matching layer energy. For s <= t one can choose a Neel field with zero twist in the straight
+    core. For t <= s there are two Bloch fields with zero splay there and equal energy. Neither result has
+    external theorem inputs. Cylinder.escape_law proves the bound 2 pi times the effective constant plus pi
+    (m-q) per unit length for three-dimensional H1 directors on a cylinder of positive radius and length.
+    The hypotheses prescribe outward radial or counterclockwise circular wall values and zero charge after
+    extension by those values to a locally H1 map on the full slab. The end traces must agree or be H1 disk
+    maps with equal calibrated end fluxes for both signs. Rim compatibility is proved. The bound is attained
+    by radial escape at a radial wall for s <= t and circular escape at a circular wall for t <= s. The
+    cylinder proof assumes smooth approximation of H1 sphere maps on the double of a disk and the Brouwer
+    integral formula on that double for maps smooth on each disk. The comparison covers the exact infimum,
+    saddle-splay independence and shrinking tubes in Theorem 1(b) and the strong-anchoring bound and
+    minimizers of Theorem 2(a). The closed form of the modulus, its special cases and limit, automatic
+    absence of charge for continuous fields, general moment and finite-system estimates, weak anchoring,
+    particles, tensor cores, field and flow results, solitons, the alternating square and numerical
+    experiments are outside this selection.
+  authors: [Dave Goel]
+  license: CC-BY-NC-SA-4.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math.AP, math-ph]
+  msc2020: [49S05, 35Q35, 76A15]
+sources:
+- title: "No Defect-Free Periodic Texture Beats Escape into the Third Dimension in Nematic Capillaries with Suitable Elastic Constants"
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25667732
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25667732
+  relationship: formalizes
+  note: >-
+    Theorem numbers and scope follow version 1 (2026), DOI 10.5281/zenodo.25667733.
+    The comparison covers the exact infimum, saddle-splay independence and shrinking tubes in Theorem 1(b)
+    and the strong-anchoring bound and minimizers of Theorem 2(a). The closed form of the modulus, its
+    special cases and limit, automatic absence of charge for continuous fields, general moment and
+    finite-system estimates, weak anchoring, particles, tensor cores, field and flow results, solitons, the
+    alternating square and numerical experiments are outside this selection.
+- title: "Liquid crystals: relaxed energies, dipoles, singular lines and singular points"
+  authors: [Mariano Giaquinta, Giuseppe Modica, Jiří Souček]
+  id: https://archive.numdam.org/item/ASNSP_1990_4_17_3_415_0/
+  type: paper
+  location: Annali della Scuola Normale Superiore di Pisa, Serie IV, 17 (1990), 415-437
+  relationship: independently-proves
+  note: >-
+    Theorem 2 gives the dipole value. The present argument proves this value by a pointwise calibration,
+    integration of the weighted current and a shrinking tube construction.
+- title: "Harmonic maps with defects"
+  authors: [Haïm Brezis, Jean-Michel Coron, Elliott H. Lieb]
+  id: 10.1007/BF01205490
+  type: paper
+  location: https://doi.org/10.1007/BF01205490
+  relationship: other
+  note: >-
+    Appendix B, pp. 690-694 (1986), especially (B.14)-(B.16), gives the orientation and flux convention.
+    The finite-site distributional law for the pair is proved here. For weighted integrals on the double
+    the reference is Brezis and Nirenberg below.
+- title: "Extending Sobolev functions with partially vanishing traces from locally (epsilon,delta)-domains and applications to mixed boundary problems"
+  authors: [Kevin Brewster, Dorina Mitrea, Irina Mitrea, Marius Mitrea]
+  id: 10.1016/j.jfa.2014.02.001
+  type: paper
+  location: https://arxiv.org/pdf/1208.4177#page=43
+  relationship: other
+  note: >-
+    Theorem 5.12, pp. 43-44 of the 2012 preprint, published in 2014. Use k=1, p=2 on the unit disk in
+    dimension two with its one-dimensional regular boundary. Invert the second chart to the exterior
+    and cut it off away from the seam. Matching traces give H1 on the double, component by component.
+- title: "Boundary regularity and the Dirichlet problem for harmonic maps"
+  authors: [Richard Schoen, Karen Uhlenbeck]
+  id: 10.4310/jdg/1214437663
+  type: paper
+  location: https://doi.org/10.4310/jdg/1214437663
+  relationship: other
+  note: >-
+    Journal of Differential Geometry 18 (1983), Section 4, Proposition on p. 267, proof pp. 267-268.
+    For SmoothPairDensity use the sphere as both source and target. Scale the disk to unit radius.
+    In opposite hemisphere charts equal traces cancel the seam term in weak differentiation. Apply
+    strong H1 density on the sphere and restrict each smooth map back to the two charts.
+- title: "Degree theory and BMO, Part I. Compact manifolds without boundaries"
+  authors: [Haïm Brezis, Louis Nirenberg]
+  id: 10.1007/BF01671566
+  type: paper
+  location: https://doi.org/10.1007/BF01671566
+  relationship: other
+  note: >-
+    Selecta Mathematica 1 (1995), Section I.4, Property 4, formula (19), pp. 219-220.
+    SmoothPairDegree uses the formula on the doubled disk. The two smooth pieces agree at the rim,
+    giving an H1 map with no derivative jump measure. The signed chart integrals have opposite
+    orientations. Uniform approximation of continuous weights by smooth weights gives the stated
+    identity for the same degree since the Jacobian is integrable. Lemma 7 also supplies smooth density.
+- title: "The approximation problem for Sobolev maps between two manifolds"
+  authors: [Fabrice Bethuel]
+  id: 10.1007/BF02392449
+  type: paper
+  location: https://doi.org/10.1007/BF02392449
+  relationship: other
+  note: >-
+    Page 153 (1991) recalls the critical-dimensional density result. The source used for the two
+    charts is the proposition of Schoen and Uhlenbeck. The limit in the degree formula is proved.
+- title: "Navier-Stokes Equations: Theory and Numerical Analysis"
+  authors: [Roger Temam]
+  id: 10.1090/chel/343
+  type: book
+  location: https://doi.org/10.1090/chel/343
+  relationship: background
+  note: >-
+    Chapter I of the 2001 edition gives background on the scalar trace and Green formula. The proof on the cylinder
+    derives scalar smooth approximation including trace convergence and the periodic calculation.
+prover:
+  name: Lean
+  version: v4.37.1
+dependencies:
+- name: mathlib
+  version: v4.37.1
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+summary:
+  title: "The nematic dipole infimum and capillary escape using approximation and degree on the sphere"
+  abstract: >-
+    For positive splay, twist and bend moduli s, t, k set m = min(s,t). The effective constant is the
+    integral of sqrt(m (k + (m-k) u^2)) from zero to one. Write G for the director gradient. The Oseen-Frank
+    density is half the sum of s times squared splay, t times squared twist, k times squared bend and q
+    times (trace(G^2) - trace(G)^2). Fix any real saddle-splay coefficient q and distinct sites p and n with
+    indices +1 and -1 respectively. Consider directors smooth away from these sites, with finite Dirichlet
+    integral and a prescribed unit value outside a compact set. Pair.opposite_charges gives their energy
+    infimum as 4 pi times the effective constant times the distance, independently of q.
+    Pair.recovery_profiles constructs such fields in arbitrarily thin tubes, with arbitrarily small total
+    error and matching layer energy. For s <= t one can choose a Neel field with zero twist in the straight
+    core. For t <= s there are two Bloch fields with zero splay there and equal energy. Neither result has
+    external theorem inputs. Cylinder.escape_law proves the bound 2 pi times the effective constant plus pi
+    (m-q) per unit length for three-dimensional H1 directors on a cylinder of positive radius and length.
+    The hypotheses prescribe outward radial or counterclockwise circular wall values and zero charge after
+    extension by those values to a locally H1 map on the full slab. The end traces must agree or be H1 disk
+    maps with equal calibrated end fluxes for both signs. Rim compatibility is proved. The bound is attained
+    by radial escape at a radial wall for s <= t and circular escape at a circular wall for t <= s. The
+    cylinder proof assumes smooth approximation of H1 sphere maps on the double of a disk and the Brouwer
+    integral formula on that double for maps smooth on each disk.
+status:
+  scope: >-
+    The comparison covers the exact infimum, saddle-splay independence and shrinking tubes in Theorem 1(b)
+    and the strong-anchoring bound and minimizers of Theorem 2(a). The closed form of the modulus, its
+    special cases and limit, automatic absence of charge for continuous fields, general moment and
+    finite-system estimates, weak anchoring, particles, tensor cores, field and flow results, solitons, the
+    alternating square and numerical experiments are outside this selection. The cylinder proof assumes
+    smooth approximation of H1 sphere maps on the double of a disk and the Brouwer integral formula on that
+    double for maps smooth on each disk. The claim map lists all additional hypotheses for each compared
+    statement.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: [Gemini, ChatGPT]
+    tool_setup: "Gemini and ChatGPT wrote the Lean files."
+fidelity:
+  divergences: >-
+    For the pair the local degree uses outward flux on small cylinders in proper rigid charts. The pair uses the classical gradient almost everywhere.
+    The cylinder and the open slab used for the wall extension use weak scalar tests. Disk data use limits in the Sobolev norm with the L2 trace.
+    The strong bound allows any real saddle-splay coefficient. The proof derives rim compatibility,
+    periodic integration by parts and constancy of the slice degree. The entire strong-anchoring result assumes
+    smooth approximation of sphere maps on the double and the integral degree formula for two maps
+    smooth on each closed disk with the same rim values. Derivatives need not match across the rim.
+review:
+  status: agent-reviewed
+  reviewers: [Claude]
+  notes: "Claude compared each Lean statement in this entry with the paper. Lean's kernel and lake comparator checked the proofs."
+alignment:
+  namespace: Nematic
+  statements:
+  - source: "Theorem 1(b). Fix positive bulk moduli. Consider directors smooth off distinct sites p and n, with degrees +1 at p and −1 at n, a square-integrable classical gradient and a prescribed unit value outside a compact set. Energy is independent of saddle-splay. The infimum is 4π times the effective constant times the separation. Competitors in arbitrarily thin tubes approach it."
+    lean: Nematic.Pair.opposite_charges
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1(b), recovery. Fix distinct sites p and n, a unit far field, positive bulk moduli s, t, k and any saddle-splay. For any R, ε > 0 one can choose directors smooth off the pair with an L² gradient, degrees +1 at p and −1 at n, the far value outside the tube of radius R about the segment and energy within ε of the pair bound. In a straight core one can realize a twist-free Néel profile for s ≤ t and two splay-free Bloch profiles of opposite handedness and equal energy for t ≤ s. Each field has matching-layer energy less than ε in absolute value. Its angle solves the profile equation on the inner half of the core radius."
+    lean: Nematic.Pair.recovery_profiles
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 2(a). Take a cylinder of radius R > 0 and length L > 0, bulk moduli s, t, k > 0 and any saddle-splay q. Consider H¹ directors with outward radial or counterclockwise circular wall trace and a charge-free locally H¹ extension by the wall values. Assume equal end traces or H¹ end maps with matching calibrated fluxes for both signs. The lower bound on energy per length holds for either wall. Radial escape attains it for radial anchoring if s ≤ t and circular escape for circular anchoring if t ≤ s. This result is proved given smooth density for sphere maps on the double and the integral degree formula for two maps smooth on their respective closed disks with equal rim values."
+    lean: Nematic.Cylinder.escape_law
+    module: RegistryChallenge
+    status: proved
