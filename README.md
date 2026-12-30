@@ -1,26 +1,31 @@
-# No Defect-Free Periodic Texture Beats Escape into the Third Dimension in Nematic Capillaries with Suitable Elastic Constants
+# No Periodic Texture Beats Escape into the Third Dimension in Nematic Capillaries with Suitable Elastic Constants
 
 **Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Version:** `v2` (2026-12-27)  
+**Version:** `v3` (2026-12-30)  
 **Permanent record:** https://mathpreprints.org/XLZKR.GQNHG  
-**Preprint (Zenodo, v2):** https://doi.org/10.5281/zenodo.25697381  
-**All versions (Zenodo):** https://doi.org/10.5281/zenodo.25667732
+**Preprint (Zenodo, v3):** https://doi.org/10.5281/zenodo.25790823  
+**All versions (Zenodo):** https://doi.org/10.5281/zenodo.25667732  
+**Hexagon Math:** https://hexagonmath.org/2612.09962
 
 ## Abstract
 
-The elastic energy of a nematic liquid crystal has different constants for splay, twist and bend, and many sharp results on its defects are known only when the constants are equal. We construct an explicit calibration for unequal constants: after a divergence is added, the energy density is bounded from below, point by point, by a topological flux. This has three main consequences. First, it gives a short proof, without Cartesian currents, of the least energy of a pair of opposite point defects, which Giaquinta, Modica and Souček found in 1990, and it gives an explicit lower bound for every finite system of point defects. Second, in a cylindrical capillary the textures that escape into the third dimension, a mechanism found by Cladis and Kléman and by Meyer, minimize the energy among all three-dimensional textures that are periodic along the axis and free of defects, and not only among the axisymmetric ones. This holds for strong perpendicular anchoring if the splay constant is at most the twist constant, and for strong circular anchoring if it is at least the twist constant. Third, shifting the saddle-splay term gives sufficient conditions, on domains of any shape, for the stability of the uniform state in a magnetic field. We also treat colloidal particles of any genus, defect cores of finite size and chiral solitons. For flowing nematics with all six Leslie viscosities we split the viscous dissipation into independent modes and bound the dissipation and the enstrophy that a stationary active flow between no-slip walls can sustain. For two standard nematics the bound on the enstrophy is more than four times smaller than the one that uses only the smallest viscosity.
+In a thin capillary a nematic liquid crystal can avoid a line defect on the axis: its molecules turn toward the axis and escape into the third dimension. This has been known for more than fifty years, but only for equal elastic constants was it proved that no other three-dimensional texture has less energy. We prove it for unequal constants, among all textures that are periodic along the axis, with or without defects. We assume that the wall fixes the molecules, and that the splay constant is at most the twist constant if they stand perpendicular to the wall, and at least the twist constant if they lie along circles. The bend constant is arbitrary. For a perpendicular wall and softer twist we prove a lower bound, and we compute where the escaped texture becomes unstable against twist. The proof is a calibration: up to a divergence, the energy density is bounded from below at every point by a topological flux. It also gives bounds for finite systems of point defects, among them the least energy of a pair, which Giaquinta, Modica and Souček found in 1990. We add results on colloidal particles, magnetic fields, chiral solitons and active flows.
 
 ## Lean 4 Verification
 
-Lean 4 source: https://github.com/david44hello/paper_escaped_nematic_textures/tree/main/lean (checked with `lake comparator` and `nanoda 0.4.32`). All 4 main theorems (Theorems 1–4, all 11 lettered parts, and Remark 1) are covered across 43 compared statements in `lean/RegistryChallenge.lean`: 25 proved directly and 18 proved given explicit typed inputs passed as theorem inputs that are not formalized in Lean (classical smooth density and degree theorems of Schoen–Uhlenbeck, Brezis–Nirenberg, Brezis–Coron–Lieb, and Brewster–Mitrea–Mitrea–Mitrea; classical exterior Green, Gauss divergence, Gauss–Bonnet, Lipschitz Sobolev chain rule, and Dirichlet Poincaré identities; Daners' Robin eigenvalue bound; and standard Ericksen–Leslie constitutive energy, momentum, and transport balances). No declared axioms beyond Lean's standard foundations and no own-paper steps are assumed. Experimental measurements, numerical simulations, plots, and unformalized tables are outside the Lean comparison; see [`lean/README.md`](lean/README.md) and [`lean/WHAT_TO_READ.md`](lean/WHAT_TO_READ.md) for the exact theorem table, hypotheses, and reproduction instructions.
+Lean 4 source: https://github.com/david44hello/paper_escaped_nematic_textures/tree/main/lean (checked with lake comparator and nanoda 0.4.32). The comparator checked 43 Lean statements, which cover all parts of Theorems 1 to 4 and Remark 1. Of these, 25 are proved outright, and 18 are proved with cited theorems or physical balance laws as explicit hypotheses, which Lean does not prove. No step of this paper is assumed, and there are no custom axioms. The hypotheses are listed in lean/README.md. Not formalized: Theorem A and Propositions 1 to 4, which are new in version 3, the stability integral and the free ends in Sections 4.3 and 4.4, the conjecture, the measured constants, the tables and the numerical computations.
+
+Theorem numbers as in version 3 of the paper.
+
+Blog and proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_escaped_nematic_textures/
 
 ## Contents
 
-- `paper/escaped_nematic_textures_and_calibrations_v2.pdf`: the paper (v2, 23 pages).
-- `paper/escaped_nematic_textures_and_calibrations_v2.tex`: its LaTeX source.
-- `paper/fig1_dipole_calibration.pdf, paper/fig4_computations.pdf, paper/fig2_capillaries_and_cores.pdf, paper/fig3_solitons_and_active_flow.pdf`: the figures.
-- `lean/`: Lean 4 formalization of the paper's results (see [`lean/README.md`](lean/README.md)).
-- `LICENSE`, `NOTICE`, `third_party/Apache-2.0.txt`: licensing terms and notices.
+- `paper/escaped_nematic_textures_and_calibrations_v3.pdf`: the paper (v3, 37 pages).
+- `paper/escaped_nematic_textures_and_calibrations_v3.tex`: its LaTeX source.
+- `paper/fig_front_capillaries.pdf, paper/fig_front_defects.pdf, paper/fig_constants.pdf, paper/fig_saddle_splay.pdf, paper/fig_cores.pdf, paper/fig_solitons_flow.pdf, paper/fig_computations.pdf`: the figures.
+- `lean/`: the Lean 4 formalization.
+- `third_party/`: required license texts for earlier or third-party material.
 - `SHA256SUMS`: checksums of the files.
 
 Earlier versions remain available at their tags.

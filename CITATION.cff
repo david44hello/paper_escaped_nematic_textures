@@ -1,12 +1,12 @@
 cff-version: 1.2.0
 message: "If you cite this preprint, please use the metadata below."
-title: "No Defect-Free Periodic Texture Beats Escape into the Third Dimension in Nematic Capillaries with Suitable Elastic Constants"
+title: "No Periodic Texture Beats Escape into the Third Dimension in Nematic Capillaries with Suitable Elastic Constants"
 type: article
 authors:
   - family-names: "Goel"
     given-names: "Dave"
     orcid: "https://orcid.org/0009-0008-7568-1943"
-version: "v2"
-date-released: 2026-12-27
+version: "v3"
+date-released: 2026-12-30
 doi: "10.5281/zenodo.25667732"
 repository-code: "https://github.com/david44hello/paper_escaped_nematic_textures"
